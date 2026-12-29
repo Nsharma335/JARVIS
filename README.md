@@ -27,4 +27,4 @@ Speech recognition runs locally. Voice matching can make mistakes and is not a s
 
 ## Licensing
 
-No license has been granted for the project source. Third-party software and models retain their own terms.
+The project source is available under the [MIT License](LICENSE). Third-party software and models retain their own terms.
