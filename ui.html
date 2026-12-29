@@ -1,0 +1,1034 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: 'unsafe-inline';connect-src 'none';object-src 'none';base-uri 'none'"><style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 45%,#092438,transparent 53%),#040a12;color:#e2f5ff;font:14px 'Segoe UI';--c:#58e3ff;--line:#183347;overflow:hidden}
+header,footer,.row{display:flex;align-items:center;gap:12px}header{height:80px;padding:0 3%;border-bottom:1px solid var(--line)}strong{font-size:19px;letter-spacing:7px;font-weight:500}i{font-style:normal;color:var(--c)}.push{flex:1}small,h3,.tag{font:11px Consolas;letter-spacing:1.7px;color:#81a7bf}h3{margin:0 0 18px;color:var(--c)}button,input,select,textarea{font:inherit;color:inherit;background:#0a1927;border:1px solid #214259;border-radius:8px;padding:10px 13px;outline:none}button{cursor:pointer;white-space:nowrap}button:hover,input:focus,select:focus,textarea:focus{border-color:var(--c);color:white}button.primary{color:#04131c;background:var(--c);font-weight:600}.brand{border:2px solid var(--c);box-shadow:0 0 16px #00baff44,inset 0 0 9px #0bf6;width:30px;height:30px;transform:rotate(45deg);border-radius:9px;display:grid;place-items:center}.brand:after{content:'';width:10px;height:10px;background:var(--c);border-radius:50%}
+main{display:grid;grid-template-columns:22% 1fr 29%;gap:1.5%;padding:22px 2.6% 12px;flex:1;min-height:0}aside,section{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0}.card,dialog{padding:19px;background:linear-gradient(125deg,#0c1d2bce,#06101bc9);border:1px solid var(--line);border-radius:15px;min-height:0}#clock{font-size:clamp(23px,2.6vw,39px);font-weight:300;letter-spacing:1px;font-variant-numeric:tabular-nums}#sky{margin-top:12px;color:#9bcbdf;font-size:13px}.plot{width:100%;height:clamp(22px,5vh,64px);margin:4px 0 10px}.scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:#244052 transparent;overflow-wrap:anywhere}.metric{display:flex;justify-content:space-between;color:#b6cddd;font:12px Consolas}.metric b{color:#e5faff}
+section{align-items:center;justify-content:center;position:relative}#core{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}#phase{position:absolute;bottom:9%;letter-spacing:5px;color:var(--c);font:14px Consolas;letter-spacing:5px}#detail{position:absolute;bottom:2%;color:#8daec5;font-size:12px;text-align:center;max-height:36px;overflow:hidden}nav{display:flex;gap:4px;border-bottom:1px solid var(--line);padding-bottom:10px}nav button{background:none;border:none;padding:6px 7px;font-size:13px;color:#86a2ba}nav .on{color:var(--c);background:#123344}#log{flex:1;display:flex;flex-direction:column;gap:16px}.entry{white-space:pre-wrap;line-height:1.55;user-select:text}.entry small{display:block;margin-bottom:6px;color:#62dcef}.user{background:#102739;border-radius:10px;padding:12px}.user small{color:#b5c8d6}.entry button{font-size:12px;padding:5px;margin:6px 6px 0 0}.entry input{width:100%}
+footer{margin:8px 2.6% 20px;background:#081725;border:1px solid #1b4257;padding:10px;border-radius:15px}#cmd{flex:1;resize:none;background:transparent;border:none;min-width:0}dialog{width:min(695px,94%);background:#091623;color:inherit;max-height:95vh;padding:26px;box-shadow:0 24px 100px #0009}dialog::backdrop{background:#020913ba;backdrop-filter:blur(8px)}h1{font-weight:350;margin:7px 0 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}label{display:block;color:#a2c0d2;font-size:13px}label input:not([type=checkbox]),select{display:block;width:100%;margin-top:5px;color:white}input[type=checkbox],input[type=range]{accent-color:var(--c)}p{color:#90b2c9;line-height:1.5}#notice{color:var(--c);min-height:21px;margin:12px 0}.full{grid-column:1/-1}.compact{padding:7px 10px;font-size:12px}#meter{height:3px;background:var(--c);width:0}#alerts button{padding:3px 6px;margin-left:6px}#alerts{font-size:12px}#usage{letter-spacing:.5px}button:disabled{opacity:.4}
+#steps b{height:3px;width:38px;background:#254058;border-radius:3px}#steps .done{background:var(--c);box-shadow:0 0 9px #37ceff77}dialog{background:radial-gradient(ellipse at top right,#0d2c41,transparent 60%),#091623;border-color:#24526a}button{transition:.16s}button.primary:hover{background:#a4efff}#draft{white-space:pre-wrap;line-height:1.55;color:#a3eaff}#log{mask-image:linear-gradient(transparent,#000 5px);padding-top:4px}button:focus-visible{outline:2px solid #58e3ff}#heard{font-size:12px;color:#58e3ff}
+[hidden]{display:none!important}
+body{--u:min(1vw,1.79vh);--teal:#04eeff;--green:#22f8c0;--line:#174664;--c:#60e8ff;--small:clamp(11px,.93vw,19px);--normal:clamp(13px,1.21vw,24px);display:grid;grid-template-columns:15.8% minmax(0,1fr);background:radial-gradient(ellipse at 51% 28%,#00223b70,transparent 54%),#000c19;color:#edf8ff;font:var(--normal) "Segoe UI Variable","Segoe UI",sans-serif;color-scheme:dark}
+button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.8em;color:inherit;background:linear-gradient(120deg,#0b2439aa,#03142099);border-color:#376888;border-radius:.65vw;padding:.53em .9em}
+button:hover,button:focus-visible{background:#053149;color:#fff;border-color:var(--teal);box-shadow:0 0 12px #00cfff24}
+button:active{transform:scale(.98)}
+svg{height:1.45em;width:1.45em;flex-shrink:0;color:var(--teal);stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+#rail{display:flex;flex-direction:column;align-items:center;min-height:0;border-right:1px solid #09546e;background:radial-gradient(ellipse at 20% 20%,#001d30ac,transparent 60%),linear-gradient(180deg,#011220,#000e1d);padding:0 .65vw}
+#logo{display:flex;align-items:center;justify-content:center;font-size:1.34vw;letter-spacing:.63vw;gap:1vw;margin-left:1vw;height:11.6vh;font-weight:500}
+.orbicon{width:3.85vw;aspect-ratio:1;position:relative;border-radius:50%;background:repeating-conic-gradient(#00edff 0 75deg,transparent 75deg 90deg);mask:radial-gradient(closest-side,transparent 56%,black 58% 66%,transparent 69% 77%,black 79% 80%,transparent 82% 94%,black 96%);animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#routes{width:100%;position:relative;padding:2.2vh 0 3vh;display:grid;gap:.75vh}
+#routes:before,#routes:after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#1fa3c7,transparent)}#routes:after{bottom:0}
+#routes button{height:5.26vh;width:100%;justify-content:flex-start;padding:0 0 0 1.08vw;gap:1.1vw;font-size:1.13vw;background:none;border-color:transparent;border-radius:.72vw}
+#routes button svg{color:#acf0ff;stroke-width:1.4}
+#routes button.current,#routes button:hover{border-color:#00ecff;background:linear-gradient(110deg,#045270a3,#012238,#034b60a8);box-shadow:0 0 12px #00dfff38,inset 0 0 12px #00eaff38}
+#sidestate,#mute,#account,.key{background:none;border:none}
+#sidestate{font-size:1.13vw;padding:0;color:#b8efff}
+#signal{height:7.3vh;width:88%}
+#listener{border:2px solid var(--teal);width:11.4vh;max-width:7.6vw;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 23px #00e6ffac,0 0 16px #00d9ff9e,0 0 0 .7vw #002a44,0 0 0 .75vw #0db4d877,0 0 0 1.2vw #00213999,0 0 0 1.26vw #0087aa55,0 0 36px #00dfff88;background:radial-gradient(#01677c,#00304c 60%,#00accf);margin:2.4vh 0 2.6vh;padding:0}
+#listener svg{color:white;height:53%;width:53%;filter:drop-shadow(0 0 6px cyan)}
+#mute{font-size:var(--small);color:#9edcef;padding:.3em;margin-bottom:2.2vh}
+#workspace{position:relative;min-width:0;min-height:0;padding:0 1.42vw 1.8vh 1.25vw}
+#top{height:6.8vh;display:grid;align-items:center;grid-template-columns:22% 47% 31%;position:relative;z-index:2}
+#health{width:max-content;margin-left:.6vw;padding:.36em 1.23em;border-radius:2em;color:#bafff9;letter-spacing:.08em;font-size:1vw;font-weight:600;border-color:#00b6ae;background:#001820}
+#health i,#agents span:before{content:"";display:inline-block;width:.6em;height:.6em;background:var(--green);box-shadow:0 0 10px var(--green);border-radius:50%}
+#clock{display:flex;align-items:center;gap:1.4vw;font-size:2.08vw;letter-spacing:.07em;color:#75f6ff;font-weight:600;text-shadow:0 0 12px #00cceb7a;font-variant-numeric:tabular-nums}
+#clock:before,#clock:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#43dafd,transparent)}
+#tools,#account,#lookup{display:flex;align-items:center}
+#tools{justify-content:flex-end;gap:1.15vw}
+#lookup{width:13vw;min-width:0;padding:.38em .85em;gap:.9em;border:1px solid #2884a1;border-radius:2em;font-size:1vw}
+#lookup input{margin:0;background:transparent;border:0;padding:0;min-width:0;font-size:inherit}
+#lookup svg,#account svg{color:#a8eaff}
+#account{border-left:1px solid #4698ba;padding:0 .5vw 0 1.25vw;gap:.6em;border-radius:0;height:3.5vh}
+#account svg{height:2em;width:2em;color:#4edcff}
+#username{max-width:6vw;text-overflow:ellipsis;overflow:hidden}
+#userMenu{position:absolute;right:1.5vw;top:6vh;z-index:8;display:grid;gap:7px;background:#041a2c;box-shadow:0 10px 38px #000}
+#home{height:100%;position:absolute;inset:0 1.42vw 0 1.25vw;display:grid;grid-template-rows:42.4% 43% 14.6%}
+#hero{position:relative;overflow:hidden}
+#core{width:100%;height:100%}
+#greeting{position:absolute;bottom:1.7vh;left:45.5%;transform:translateX(-50%);font-size:clamp(18px,2.2vw,48px);line-height:1.2;white-space:nowrap;letter-spacing:.04em;text-shadow:0 0 9px #075881;max-width:48%;overflow:hidden;text-overflow:ellipsis}
+.box{min-width:0;min-height:0;display:flex;flex-direction:column;padding:1.15vh 1.65vw;border-radius:1.2vw;border:1px solid #32b8dc;background:linear-gradient(118deg,#061e31c9,#001324aa 58%,#031929aa);box-shadow:inset 0 0 2vw #0461920a;gap:1.15vh}
+h2{display:flex;align-items:center;gap:1.32vw;text-transform:uppercase;letter-spacing:.085em;font-size:1.22vw;line-height:1.2;color:#97e6ff;margin:0;font-weight:600;text-shadow:0 0 9px #00c3ff44}
+h2 svg{color:#49d9ff;height:1.55em;width:1.75em;stroke-width:1.85}
+#intel{position:absolute;right:0;top:7.8vh;width:28.8%;height:28.75vh;padding:1.1vh .9vw 1.65vh;gap:.77vh}
+#intel h2{margin:0 0 .12vh .9vw}
+#intel button,#agents button{justify-content:flex-start;flex:1;min-height:0;padding:0 1.42vw;gap:1.7vw;background:linear-gradient(90deg,#0b2639bd,#051625);border-color:#325b77;border-radius:.65vw;font-size:1.14vw;letter-spacing:.02em}
+#intel button:hover,#agents button:hover{border-color:cyan}
+#intel button svg,#agents button svg{width:1.68em;height:1.68em;filter:drop-shadow(0 0 6px #04ecff4f)}
+#intel button:nth-of-type(2) svg,#intel button:last-child svg,#agents button:last-child svg{color:var(--green)}
+#intel button:nth-of-type(3) svg,#agents button:nth-child(2) svg{color:#dc78ff}
+#boxes{display:grid;grid-template-columns:48.1fr 50.5fr;grid-template-rows:48fr 52fr;gap:1.43vh .85vw}
+#brief,#gauges{display:flex;align-items:center;justify-content:space-around;flex:1;min-height:0}
+#brief button,#gauges button{flex:1;background:none;border:0;padding:0;display:flex;flex-direction:column;gap:.26vh;text-transform:uppercase;letter-spacing:.07em;font-size:var(--small);font-weight:600}
+#brief svg{height:6.2vh;width:6.5vh;padding:1vh;background:#00bdff21;color:#18d7ff;border-radius:50%;filter:drop-shadow(0 0 1vh currentColor)}
+#brief button:nth-child(2) svg{color:#cc72ff;background:#bc48fb22}
+#brief button:nth-child(3) svg{color:#00feb4;background:#00feb421}
+#brief button:last-child svg{color:#ffd53e;background:#ffb90023}
+#brief b{font-size:3.7vh;line-height:1.12}
+#quick{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.1vh .8vw;flex:1;margin:.16vh 0 .7vh}
+#quick button{padding:0;gap:1.15vw;letter-spacing:.03em;font-weight:500;border-color:#487b99;border-radius:.88vw}
+#quick svg{width:1.7em;height:1.7em}
+#agents{display:flex;flex-direction:column;gap:.7vh;min-height:0;flex:1}
+#agents span{margin-left:auto;font-size:var(--small);color:#a7efff}
+#agents span:before{margin-right:.7em}
+#agents .off:before{background:#7394ad;box-shadow:none}
+#gauges button{position:relative;height:100%}
+#gauges .dial{position:relative;display:grid;align-content:center;gap:.3vh;border-radius:50%;height:min(100%,15.25vh,9.8vw);aspect-ratio:1;isolation:isolate;background:conic-gradient(#00f6ff var(--p),#14354b 0);box-shadow:inset 0 0 12px #0be3ff27}
+.dial:before{position:absolute;content:"";inset:9%;border-radius:50%;background:radial-gradient(#081e31,#001121);box-shadow:inset 0 2px 10px #00567388;z-index:-1}
+.dial b{font-size:1.95vw;font-weight:600;letter-spacing:0}
+#talkbar{flex-direction:row;align-items:center;justify-content:space-evenly;margin-top:2.75vh;margin-bottom:1.7vh;padding:0 2vw;gap:2vw;position:relative;border-color:#19799b;background:radial-gradient(ellipse at center,#06345188,#001224 65%)}
+.wave{width:27%;height:70%}
+#talk{height:73%;width:30%;padding:0;border-radius:7vh;text-transform:uppercase;font-weight:650;font-size:1.49vw;letter-spacing:.1em;color:#9dfbff;border:2px solid #4af5ff;background:radial-gradient(ellipse,#0a4865,#012137 65%);box-shadow:inset 0 0 15px #00e5ffb0,0 0 9px #00e7ff,0 0 30px #00e7ff70}
+#talk svg{height:1.7em;width:1.7em;filter:drop-shadow(0 0 6px cyan);color:white}
+.key{position:absolute;right:.6vw;padding:.45em}
+.key svg{color:#82c3d7}
+#sub{height:calc(100% - 6.8vh);display:flex;flex-direction:column;gap:1.7vh}
+#sub .heading{margin:1.7vh 0}
+.heading h1{margin:0;font-size:2.35vw;letter-spacing:.02em}
+#date{font-size:var(--small);color:#71d5ec;letter-spacing:.1em}
+#sub .box{padding:2vw;border-color:#226780;border-radius:1vw}
+#corePage,#calendar{display:grid;grid-template-columns:1fr 1fr;gap:1vw;min-height:0;flex:1}
+#calendar{grid-template-columns:1.1fr 1fr}
+#corePage .box,#calendar .box{overflow:auto}
+#metrics{display:grid;grid-template-columns:1fr 1fr;gap:3vh 1.3vw;margin:2.4vh 0}
+#metrics .plot{height:10vh}#metrics .metric{grid-column:span 2;font-size:1.1vw}
+#metrics{display:block}
+#metrics .plot{height:7vh}
+#corePage p,#calendar p{margin:.4em 0}
+#corePage h1{margin-bottom:0;color:white}
+.wrap{flex-wrap:wrap}
+#sub button,#sub input,#sub select{font-size:clamp(13px,1.04vw,22px)}
+#sub .box button{min-width:0}
+#tasks,#history,#results{flex:1}
+#log{font-size:clamp(14px,1.1vw,22px);line-height:1.55}
+#log .user{align-self:flex-end;max-width:80%}
+#log .assistant{max-width:90%}
+#log input{padding:.9em;margin-top:.3em}
+#log button{padding:.35em .9em}
+#draft{max-height:32%}
+#composer{padding:1.2vh .9vw;border:1px solid #187390;border-radius:1vw;background:#041726}
+#composer button{height:5.4vh}
+#cmd{padding:.5em;flex:1}
+nav{padding:0 0 1.4vh;gap:.9vw}
+nav button{padding:.5em .95em}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:1;gap:.45vw;grid-template-rows:auto repeat(6,minmax(35px,1fr));margin-top:1vh}
+#days small{text-align:center;padding:.6em 0;font-family:inherit}
+#days button{position:relative;padding:0;border-color:#124055}
+#days .today{color:cyan;border-color:#12bbc9}
+#days .sel{background:#096e8d;border-color:cyan}
+#days .has:after{content:"";position:absolute;bottom:8%;width:5px;height:5px;border-radius:50%;background:#27ffbd}
+#alerts{max-height:17vh;font-size:var(--small);overflow-y:auto}
+#calendar h3{margin:.6em 0 0;font:600 var(--small) inherit}
+.line{display:flex;align-items:center;gap:.65em;padding:1em .1em;border-bottom:1px solid #16405b;font-size:1.05em;overflow-wrap:anywhere}
+.line small{display:block;margin-top:.45em;letter-spacing:.04em;font-size:.78em}
+.line button{padding:.37em .76em}
+.line input{width:1.3em;height:1.3em;accent-color:#00f6cd}
+.doneText{text-decoration:line-through;color:#85a1b2}
+#entry label{margin-top:16px}
+dialog{font-size:15px}dialog button{font-size:14px;border-radius:8px}dialog input{color-scheme:dark}
+#remaining{text-align:center;font-size:5em;color:#77f9ff}
+#results{display:block;overflow:auto}
+.hit{width:100%;justify-content:start;text-align:left;white-space:normal;margin:.3em 0;overflow-wrap:anywhere}
+#workspace:has(#home[hidden]) #top{border-bottom:1px solid #185272}
+#toast{position:fixed;bottom:12vh;left:55%;transform:translateX(-50%);background:#082334;border:1px solid #19aacc;padding:1em;border-radius:12px;max-width:55%;z-index:15;box-shadow:0 6px 25px #0008}
+@media(max-width:1050px){#routes button{font-size:12px;gap:.6em;padding-left:.55em}#brief button{font-size:10px}#intel button,#agents button{font-size:12px}.row{gap:6px}#calendar{grid-template-columns:1fr 1fr}#days{gap:3px}#quick button{font-size:13px}#sub .box{padding:1.35vw}#calendar button{padding:.45em .6em}#calendar .line{font-size:12px}#agents span{font-size:10px}#tools{gap:.65vw}#account{font-size:12px}#lookup{font-size:12px}}
+@media(max-height:660px){#intel{padding-top:.55vh;padding-bottom:1vh}#quick{margin:0}#brief svg{height:5.5vh}#sub button{padding:.4em .6em}#corePage .plot{height:5vh}#days{grid-template-rows:auto repeat(6,minmax(28px,1fr))}}
+#phase,#detail{position:static;text-align:left;overflow:visible;max-height:none;letter-spacing:normal}
+#phase{font:400 2vw "Segoe UI";color:var(--c)}
+#detail{font-size:var(--small)}
+#corePage .box{padding:1.7vw}
+#corePage .plot{height:6vh}
+#corePage #usage{font-size:var(--small)}
+#filter{width:auto}
+#routes button{font-weight:450}
+#brief b{font-weight:600}
+#quick button{font-weight:450}
+#boxes button:hover{border-color:#13eaff;background-color:#023446}
+#intel button,#agents button{font-weight:450}
+#home button:focus-visible,#routes button:focus-visible{outline:2px solid #6dfdff}
+#vGuide{font-size:14px}
+#calendar h3{font:600 var(--small) "Segoe UI"}
+#corePage .box p{overflow-wrap:anywhere}
+@media(max-width:950px){#routes button{font-size:11.6px;padding-left:6px;gap:7px}#intel button{gap:1.1vw}#greeting{font-size:2.15vw}}
+body{--a:#67eaff;--dim:#95aec4;--txt:clamp(10px,.81vw,17px);--tiny:clamp(9px,.665vw,14px);--rule:#214259;--green:#33eabb;grid-template-columns:15.4vw 1fr;grid-template-rows:90vh 10vh;background:radial-gradient(ellipse at 55% 1%,#0c2650,transparent 34%),linear-gradient(126deg,#040c16,#030b14 72%,#060e1c);font-family:"Segoe UI Variable Text","Segoe UI",sans-serif;font-size:var(--txt)}
+button{border-radius:.38vw;font-weight:450;transition:background .14s,border-color .14s,box-shadow .14s}
+button:hover{border-color:#2adcf4!important;box-shadow:inset 0 0 12px #0082be27}
+svg{stroke-width:1.6;width:1.3em;height:1.3em}
+#workspace{position:static;padding:0 1.1vw 2.2vh .82vw;min-width:0;display:grid;grid-template-rows:8.2vh 1fr}
+#top{display:flex;height:auto;position:static;justify-content:space-between}
+#plate{background:linear-gradient(105deg,#235270,#06162733);padding:1px;transform:skew(-20deg);margin-left:.38vw}
+#health{transform:skew(20deg);margin:.57vh 1.12vw .57vh .72vw;padding:.53em 1.18em;font-weight:700;gap:.6em;font-size:var(--tiny);text-transform:uppercase;background:#051629;border:1px solid #26516c;color:#def4ff}
+#status{color:#37f3c1}
+#health i{margin-left:.38em}
+#times{position:absolute;left:50%;transform:translateX(-50%);text-align:center;font-size:var(--tiny);font-weight:600;letter-spacing:.01em;white-space:nowrap}
+#clock{display:block;font-size:1.55vw;color:#45dcff;letter-spacing:.025em;line-height:1.07;font-weight:700;text-shadow:0 0 13px #00dfff65}
+#tools{gap:.5vw}
+#tools>button,#lookup{height:4.05vh;padding:0 .57vw;border-radius:.55vw;border-color:#203449;background:linear-gradient(140deg,#07172a,#07111e)}
+#tools>button svg,#lookup svg{color:#c0d9ed}
+#tools>button:not(#account){width:2.5vw}
+#lookup{display:flex;width:13.6vw;font-size:var(--txt);gap:.56vw;border-color:#34526c}
+#lookup button{padding:0;background:none;border:0}
+#lookup svg{width:1.16em}
+#tools #account{font-size:var(--tiny);border-radius:3vw;padding:0 .34vw 0 1vw;gap:.4vw;border-color:#294e65}
+#account small{display:block;font:inherit;color:#85cde8}
+#account svg{width:2.5em;height:2.5em;color:#67eaff!important;filter:drop-shadow(0 0 4px #00a6d2)}
+#account span:last-child{display:flex}
+#userMenu{top:7.4vh;right:.9vw;min-width:15vw;z-index:30}
+#rail{grid-row:1;display:grid;grid-template-rows:7.1vh 1fr 25vh 3.8vh;gap:1.32vh;border:1px solid #1e384b;border-radius:0 0 .68vw .68vw;padding:1vh .74vw 1.3vh 1.42vw;background:linear-gradient(110deg,#08213770,#020c17 60%);align-items:stretch}
+#logo{width:calc(100% + 1.7vw);margin-left:-.87vw;height:100%;justify-content:start;letter-spacing:.33vw;font-size:1.48vw;gap:.6vw;padding:0 0 .18vw .85vw;background:linear-gradient(105deg,#022136,#13425c);clip-path:polygon(0 0,100% 0,89% 100%,0 100%);text-shadow:0 0 12px #55faff9e}
+#logo small{display:block;font-size:.5vw;font-family:inherit;color:#9aebff;letter-spacing:.19vw;margin-top:.33vh;font-weight:650}
+.orbicon{width:2.65vw;mask:none;background:repeating-conic-gradient(#4be9ff77 0 7deg,transparent 7deg 22deg)}
+.orbicon:after{content:"";position:absolute;inset:12%;border-radius:100%;background:radial-gradient(#54ffff 0 11%,#00bce7 15%,#015276 23%,#03283c 30%,#031a2c 46%,#25d9ee 51%,#03172c 55%,#002333 68%,transparent 69%)}
+#routes{display:grid;grid-template-rows:repeat(10,1fr);gap:.38vh;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#067293 #071829;padding:.21vh .59vw .25vh 0;border-right:2px solid #134c61;width:calc(100% + .36vw)}
+#routes:before,#routes:after{display:none}
+#routes button{font-weight:400;letter-spacing:.003em;font-size:var(--txt);width:100%;height:auto;gap:1vw;padding:0 .63vw;border-radius:.32vw;min-height:0;color:#d3e3f2;position:relative}
+#routes button svg{stroke-width:1.6;color:#c5e0ee;filter:drop-shadow(0 0 4px #62daff4a)}
+#routes button.current,#routes button:hover{background:linear-gradient(95deg,#0a415f85,transparent);border:1px solid transparent;border-left-color:#38d6ff;border-top-color:#1d6a8d;border-bottom-color:#1d6a8d;box-shadow:inset 7px 0 14px #00dfff0d;color:white}
+#routes button b{font-size:var(--tiny);margin-left:auto;background:#0a2446;color:#9cdfff;border-radius:1vw;padding:.24em .86em;font-weight:500}
+#rail .box,#home .box,#talkbar.box{border:1px solid var(--rule);padding:1.4vh .86vw .88vh;min-height:0;border-radius:.57vw;gap:1vh;position:relative;background:linear-gradient(150deg,#0d3d56aa 0%,#05162aed 31%,#030e1a 70%);box-shadow:inset 0 0 2.3vw #08618b0e;overflow:hidden}
+#home .box:after,#home .box:before{position:absolute;content:"";pointer-events:none;opacity:.7;width:1.5vw;height:1.5vw;right:.38vw;top:.38vw;border-top:1px solid #31677c;border-right:1px solid #31677c}
+#home .box:before{left:.38vw;bottom:.38vw;transform:rotate(180deg);top:auto}
+#home h2,#rail h2{flex:none;display:flex;align-items:center;letter-spacing:.105em;color:#a2efff;font-size:clamp(9.5px,.72vw,17px);line-height:1.15;font-weight:550;justify-content:space-between;gap:0;text-transform:uppercase}
+#home h2 button,.link,#voiceBox h2 button,#sidestate,#mute{padding:0;border:none;background:transparent;color:#7cdfff;letter-spacing:normal;font-weight:400;line-height:1.1}
+#home h2 button,#home h2 span{font-size:var(--tiny);letter-spacing:normal;text-transform:none}
+#home h2 em{font:600 var(--tiny) "Segoe UI";color:#27ebc4;background:#063639;padding:.11em .47em;border-radius:.25vw;letter-spacing:0}
+#voiceBox.box{align-items:center;justify-content:space-between;padding:1.32vh .6vw 1.18vh;gap:.2vh}
+#voiceBox h2,#voiceBox h2 button{width:100%;justify-content:space-between;text-transform:uppercase;letter-spacing:.08em;color:#48e6ff;font-weight:650;font-size:var(--tiny)}
+#signal{width:100%;height:6.5vh}
+#sidestate,#mute{font-size:var(--tiny);color:#b9f2ff;margin:0}
+#listener{height:6.4vh;width:auto;aspect-ratio:1;border:1px solid #008daa;margin:1vh 0;box-shadow:0 0 0 .36vw #00263e,0 0 0 .44vw #1a78989e,0 0 0 .73vw #032336,0 0 0 .8vw #03516b,0 0 2vw #1ee2ffab,inset 0 0 12px #007dac;background:radial-gradient(#007e9a,#032038 73%)}
+#listener svg{color:#69ffff;stroke-width:1.5}
+#focusBtn{border-radius:.82vw;background:#030e1e;border-color:#21455e;font-size:var(--txt);padding:0}
+#focusBtn svg{color:#4ccded}
+#home{position:relative;inset:auto;height:auto;min-height:0;display:grid;grid-template-columns:repeat(100,1fr);grid-template-rows:42.7fr 26.4fr 28.3fr;row-gap:1.05vh;margin:0 -.38vw}
+#home>div{margin:0 .38vw}
+#overview{grid-column:1/19}#hero{grid-column:19/77}#intel{grid-column:77/-1}#agentBox{grid-column:1/52}#timeline{grid-column:52/79}#quickBox{grid-column:79/-1}#monitor{grid-column:1/28}#insights{grid-column:28/54}#providers{grid-column:54/-1}
+#hero{border:1px solid #173044;border-radius:.75vw;background:radial-gradient(ellipse at 53% 50%,#0b2c5077,transparent 62%),radial-gradient(#468ab536 .68px,transparent 1px) 0 0/1.36vw 1.36vw,#020c1a7a;box-shadow:inset 0 0 36px #05182c}
+#home #intel{width:auto;height:auto;top:0;right:auto;gap:.61vh}
+.tiles,#quick{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(6,minmax(0,1fr));gap:.47vh;flex:1;min-height:0;margin:0}
+#quick{grid-template-rows:repeat(4,minmax(0,1fr))}
+#home .tile,#quick button,#home #agents button{--tone:#50dffb;display:flex;min-width:0;min-height:0;align-items:center;justify-content:start;text-align:left;padding:0 .49vw;font-size:var(--tiny);gap:.62vw;border:1px solid #1b354b;border-radius:.4vw;background:linear-gradient(100deg,#1043669c,#091d3488 65%,#07142473);overflow:hidden}
+#home .tile:nth-child(2),#home #agents button:nth-child(5){--tone:#84b9ff}
+#home .tile:nth-child(3),#home .tile:nth-child(6),#home #agents button:first-child,#home #agents button:last-child{--tone:#2ee6ba}
+#home .tile:nth-child(4),#home #agents button:nth-child(3){--tone:#bf76ff}
+#home .tile:nth-child(5),#home #agents button:nth-child(4),#home #feed button:nth-child(2){--tone:#ffca51}
+#home #feed button:nth-child(4),#home #feed button:nth-child(5){--tone:#24d9c3}
+#home #feed button:nth-child(6){--tone:#ff6885}
+#home .tile:hover,#home #quick button:hover,#home #agents button:hover{background:#0a304b}
+#home .tile svg,#quick svg,#home #agents button svg{color:var(--tone);width:auto;height:74%;aspect-ratio:1;max-width:2.4vw;max-height:2.4vw;border-radius:.45vw;padding:.24vw;background:color-mix(in srgb,var(--tone) 8%,transparent);border:1px solid color-mix(in srgb,var(--tone) 35%,transparent);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--tone) 42%,transparent))}
+#home .tile strong{display:block;font:600 var(--tiny) "Segoe UI";letter-spacing:0;line-height:1.12;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#home .tile small{display:block;color:var(--tone);font:500 clamp(8px,.6vw,14px) "Segoe UI";letter-spacing:0;margin-top:.17vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#home .tile label{margin-left:auto;color:var(--tone);font-size:clamp(7.5px,.56vw,12px);cursor:pointer}
+#home #feed .tile{padding:0 .37vw;gap:.45vw}
+#home #feed .tile strong{font-size:clamp(8px,.635vw,15px)}
+#home #intel .link{align-self:end}
+#quick button{font-size:clamp(10px,.72vw,17px);letter-spacing:0}
+#agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:.95vh .46vw;padding:.35vh 0 .5vh}
+#home #agents button svg{height:2.1vw;width:2.1vw}
+#agents .tile small{font-size:var(--tiny);text-shadow:0 0 7px currentColor}
+#agents .tile strong{width:100%}
+#agents .tile small:before{content:'● ';font-size:.7em}
+#agents .tile small:after{content:'';display:inline-block;width:37%;height:.58vw;vertical-align:middle;opacity:.72;margin-left:.36vw;background:repeating-linear-gradient(90deg,var(--tone) 0 1px,transparent 1px 3px);mask:linear-gradient(90deg,transparent,#000,transparent)}
+#missions{display:grid;flex:1;min-height:0;gap:.25vh;grid-auto-rows:1fr}
+#missions button{padding:.12vh 0;background:none;border:none;justify-content:start;gap:.55vw;min-height:0;font-size:var(--tiny)}
+#missions b{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;font-weight:500;border-bottom:1px solid #246079;padding-bottom:.35vh}
+#missions time{width:3.28vw;color:#abc3d3;font-size:.92em;text-align:left}
+#missions small{font:inherit;font-size:.87em;letter-spacing:0;color:#b3d9e9}
+#missions i{width:.38vw;height:.38vw;background:var(--a);border-radius:50%;box-shadow:0 0 6px cyan}
+#missions .empty{border:1px dashed #1a4156;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;color:#94c3db}
+#missions .empty button{color:var(--a);font-size:var(--txt)}
+#home .link{font-size:var(--txt);flex-shrink:0}
+#home #gauges{gap:1vw}
+#home #gauges button{display:flex;align-items:center;justify-content:center;height:100%;min-width:0}
+#home #gauges .dial{height:auto;width:77%;max-width:9.4vh;font-size:var(--tiny);gap:.08em;letter-spacing:0;text-transform:none;border:0;background:conic-gradient(#2addff var(--p),#123047 0);box-shadow:0 0 1vw #00cff42b}
+#home #gauges .dial:before{inset:10%}
+#home .dial b{font-size:clamp(10px,.79vw,17px)}
+.memBody{display:flex;align-items:center;flex:1;justify-content:space-between;min-height:0}
+.memBody>div:first-child{width:68%;display:flex;flex-direction:column;height:82%;justify-content:center;align-items:center}
+#memoryPlot{height:75%;width:100%}
+#memoryStats{display:grid;gap:.54vh;padding-right:.9vw}
+#memoryStats small{display:block;color:var(--dim);font:var(--tiny) "Segoe UI";letter-spacing:0}
+#memoryStats b{font-size:var(--txt);color:#b4f7ff}
+#models{display:grid;flex:1;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:.5vh .45vw}
+#home #models button svg{border:none;max-width:1.6vw;height:75%}
+#home #models button{gap:.46vw}
+#home #models .tile small{color:#94b4cb}
+#home #models .tile.enabled small,#linked{color:#2ee6ba}
+#home #providers{gap:.65vh}
+#talkbar.box{position:absolute;bottom:.42vh;left:.35vw;right:.66vw;height:7.8vh;margin:0;display:flex;align-items:center;justify-content:space-between;gap:1vw;padding:0 1vw;background:radial-gradient(ellipse at 50% 50%,#04273c,transparent 58%),#030d1b;border-color:#1b4b60}
+#environment{display:flex;gap:.48vw;max-width:25vw}
+#environment button,#briefing{height:4.45vh;padding:0 .6vw;gap:.55vw;border-color:#18374b;background:linear-gradient(180deg,#0c2135,#071420);min-width:0}
+#environment button{width:7.7vw;justify-content:start}
+#environment span{font-size:clamp(8px,.55vw,13px);color:#98afc4;text-align:left;min-width:0}
+#environment b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:white;font-weight:550;font-size:var(--tiny)}
+#environment svg{width:1.18em;color:#4fd8f3}
+#environment button:nth-child(2) svg{color:#ffc241}
+#environment button:last-child svg{color:#41e9ba}
+#talkbar .leftWave,#talkbar .rightWave{position:absolute;width:13.5vw;height:25%;opacity:.62}
+.leftWave{left:26vw}.rightWave{right:20vw}
+#talk{width:22vw;height:67%;position:absolute;left:54%;transform:translateX(-50%);font-size:.96vw;letter-spacing:.045em;gap:.7vw;border:1px solid #76faff;background:linear-gradient(180deg,#0a4460,#041121 65%,#082d42);box-shadow:inset 0 0 12px #0cfb,0 0 0 .21vw #08374d,0 0 0 .29vw #49d1f4,0 0 19px #00c9ffaa;color:#5fcfff}
+#talk span{white-space:nowrap}
+#talk small{display:block;font:bold var(--tiny) "Segoe UI";color:white;letter-spacing:0;text-transform:none}
+#talk .wave{height:90%;width:20%}
+#briefing{margin-left:auto;background:linear-gradient(#133463,#051632);border-color:#325591;font-size:var(--tiny);padding:0 1vw;height:3.65vh}
+#briefing svg{color:#b9e1ff}
+#sub{min-height:0;height:auto;padding-bottom:0}
+#sub h2{font-size:1.13vw}
+#sub .heading{margin:.5vh 0}
+#sub .box{padding:1.4vw}
+#extra{flex:1;display:block;font-size:clamp(13px,1vw,20px)}
+#extra h2{margin:.5em 0 1.2em}
+#extra p{margin:.45em 0 1em}
+#extra .catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw}
+#extra .catalog button{padding:1.25vw;min-height:11vh;text-align:left;justify-content:start;gap:1.25em;white-space:normal}
+#extra .catalog button svg{height:2em;width:2em}
+#extra small{display:block;font:400 .91em "Segoe UI";letter-spacing:0;margin-top:.35em;line-height:1.4}
+#extra .line{white-space:pre-wrap}
+#extra textarea{width:100%;height:7em}
+#extra .line .push{min-width:0}
+#extra .tiles{display:flex;flex-direction:column}
+#extra input{min-width:0}
+#userMenu button{font-size:clamp(13px,1.1vw,22px)}
+#results, #tasks, #calendar,#history,#corePage{font-size:clamp(13px,1vw,21px)}
+#alerts{font-size:var(--small)}
+#sub #log{font-size:clamp(13px,1vw,19px)}
+@media(max-width:1100px){
+ #home .box{padding:.86vh .62vw .68vh;gap:.7vh}
+ #routes button{gap:.62vw}
+ #routes button b{padding:.14em .45em}
+ #home #models button{padding:.18vw}
+ #home .tile small{font-size:8px}
+ #home #models .tile strong{font-size:8.8px}
+ #home #intel label{display:none}
+ #agents .tile small:after{display:none}
+ #home #agents button{gap:.39vw;padding:0 .34vw}
+ #environment button{width:8.2vw}
+ #home h2{font-size:9px;letter-spacing:.06em}
+ #home #intel h2 em{font-size:7px}
+ #talk{width:25vw;font-size:1.06vw}
+ #clock{font-size:1.77vw}
+ #tools #account{padding:0 .4vw}
+ #home #agents button svg{width:1.9vw;height:1.9vw}
+ #home #missions time{width:4.3vw}
+ #briefing{font-size:9px}
+}
+@media(max-height:700px){
+ #home .box,#home #intel,#home #providers{gap:.5vh;padding-top:1vh;padding-bottom:.7vh}
+ #home .tile strong,#home #models .tile strong{line-height:1;font-size:clamp(8px,.62vw,11px)}
+ #home .tile small,#home #models .tile small{line-height:1;margin:0;font-size:8px}
+ #home #agents button svg{max-height:74%}
+ #home #models .tile{border-radius:.25vw}
+ #home #models,#home .tiles{gap:.35vh .32vw}
+ #home #models button svg{padding:.12vw}
+ #home .link{font-size:10px}
+ #home #feed button{gap:.26vw}
+ #home #feed button label{display:none}
+ #home h2{font-size:9px}
+ #memoryStats{gap:.19vh}
+ #memoryStats small{font-size:8px}
+ #focusBtn{font-size:10px}
+}
+@media(min-aspect-ratio:2/1){#home .tile small{font-size:1.22vh}#home .tile strong{font-size:1.44vh}#home h2{font-size:1.45vh}}
+#home #intel .link{flex:0 0 auto;background:none;padding:0;border:0;font-size:var(--txt);font-weight:400}
+#home #intel h2{margin:0}
+#home #feed .tile svg{height:76%;max-height:1.85vw}
+#extra .catalog strong{font:600 1.06em "Segoe UI";letter-spacing:.02em}
+#extra .catalog small{line-height:1.45}
+#routes button{font-weight:400}
+#home .tile strong{font-weight:550}
+#home #agents .tile{background:linear-gradient(108deg,#113653aa,#031122cc);border-color:#23475d}
+#agents .tile small:after{height:.74vw;filter:drop-shadow(0 0 3px currentColor)}
+#home #providers h2 span{font-weight:500}
+#home #models .tile small{color:#a8c1d5}
+#home #models .enabled small{color:#46f2cd}
+#home #intel .tile{letter-spacing:normal}
+#home #gauges .dial{justify-items:center}
+#home #gauges .dial b{font-size:clamp(11px,.88vw,19px)}
+#home #gauges .dial:before{width:80%;height:80%}
+#sub #extra>button{margin-right:.8em;margin-top:1em}
+#extra h2{margin-top:1.2em}
+#extra h2:first-child{margin-top:0}
+#sub #corePage .box{overflow:auto}
+#tools #account b{display:block;max-width:5vw;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:1100px) and (min-height:700px){
+ body{--txt:clamp(11px,.86vw,19px);--tiny:clamp(10px,.705vw,17px)}
+ #home #feed .tile strong{font-size:var(--tiny)}
+ #home .tile small{font-size:clamp(9px,.63vw,15px)}
+ #home .tile strong{font-weight:550}
+ #home #agents .tile strong{font-size:.745vw}
+ #home #agents .tile small{font-size:.665vw}
+}
+@media(max-height:720px){#home #intel .link{font-size:9px}#home #intel .tiles{gap:.26vh}}
+
+#streaming{position:absolute;bottom:.5vh;left:5%;width:90%;background:#021529f2;white-space:normal;overflow-wrap:anywhere;color:#b7f7ff;font-size:var(--txt)}
+#rail #listener[title]{cursor:pointer}
+#extra .line small{font-size:.86em}
+#workerBar{display:grid;grid-template-columns:repeat(6,1fr);gap:.52vw;margin-bottom:1.3vw}
+#workerBar button{text-align:left;justify-content:start;font-size:clamp(12px,.95vw,20px);padding:.76vw;gap:.58vw}
+#workerBar svg{width:1.55em;height:1.55em}
+#workerBar .chosen{background:#043047;border-color:#18d8ef;box-shadow:inset 0 0 20px #07699644}
+#workerBar small{margin:0;font-size:.8em;color:#81c8dd}
+#jobSplit{display:grid;grid-template-columns:46fr 54fr;gap:1.4vw}
+#jobSplit>div{min-width:0;padding:1.3vw;background:#030f1bd9;border:1px solid #204459;border-radius:.7vw}
+#jobSplit h2{margin:0 0 1em;font-size:clamp(12px,1vw,22px)}
+#jobSplit #ledger h2{margin:0}
+#jobText{height:clamp(80px,14vh,200px);resize:vertical;margin:8px 0 14px;line-height:1.5}
+#jobFilter{width:auto;margin:0}
+#jobOptions{display:grid;grid-template-columns:1.4fr 1fr;gap:.7em}
+#jobOptions input,#jobOptions select{min-width:0;max-width:100%;padding:.55em}
+#jobSplit #jobHelp,#extra #jobFoot{font-size:clamp(12px,.9vw,18px);margin:1em 0;line-height:1.5}
+#jobNotice{font-size:.89em;color:#7be9ff}
+#jobList{height:38vh;margin-top:1em}
+.jobRow{padding:.86em 0;border-top:1px solid #163546;display:grid;gap:.45em;overflow-wrap:anywhere}
+.jobRow small{margin:0!important}
+.jobRow .row small{color:#9cdfff!important}
+.jobRow[data-state=Completed] .row small,#agents button[data-state=Completed] small{color:#37e7ae!important}
+.jobRow[data-state=Failed] .row small,#agents button[data-state=Failed] small{color:#ff879e!important}
+.jobRow[data-state=Running] .row small,#agents button[data-state=Running] small{color:#ffde78!important}
+#jobList button{font-size:.87em;padding:.38em .85em}
+#jobModal{width:min(850px,88vw)}
+#jobModal h1{font-size:1.5em}
+#jobResult{white-space:pre-wrap;overflow-wrap:anywhere;max-height:47vh;padding:1em;background:#020d18;user-select:text;line-height:1.5;font:14px/1.55 Consolas,monospace}
+#jobPrompt{max-height:10vh;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:1060px){#workerBar button{font-size:11px}#jobOptions{grid-template-columns:1fr}#jobList{height:55vh}#jobSplit{grid-template-columns:1fr 1fr}}
+</style><style>#workerBar{grid-template-columns:repeat(7,minmax(0,1fr))}#workerBar button:last-child{order:-1}</style></head><body><div id="rail">
+<div id="logo"><div class="orbicon"></div><div>JARVIS<small>COMMAND CENTER</small></div></div>
+<div id="routes"></div>
+<div id="voiceBox" class="box"><h2><button onclick="openVoice()">Voice status <span>›</span></button></h2><canvas class="wave" id="signal"></canvas>
+<button id="sidestate" onclick="openVoice()">Voice ID</button>
+<button id="listener" onclick="talk()" title="Talk to JARVIS" data-icon="mic"></button>
+<button id="mute" onclick="act('mute')">Mute</button></div>
+<button id="focusBtn" onclick="focusMode()" data-icon="bolt">Focus Mode</button></div>
+<div id="workspace">
+<div id="top"><div id="plate"><button id="health" onclick="go(1)">System status<i></i><span id="status">Starting</span></button></div>
+<div id="times"><span id="today"></span><div id="clock"></div></div>
+<div id="tools"><label id="lookup"><span data-icon="search"></span><input placeholder="Search…" id="query" autocomplete="off"><button data-icon="focus" onclick="$('query').focus()" title="Search · Ctrl+K"></button></label>
+<button data-icon="grid" onclick="go(10)" title="Tools and Skills"></button><button data-icon="bell" onclick="go(12)" title="Notifications"></button><button aria-label="Settings" data-icon="gear" onclick="go(6)" title="Settings"></button>
+<button id="account" onclick="toggleMenu()"><span><b id="username"></b><small>Commander</small></span><span data-icon="user"></span></button></div></div>
+<div id="userMenu" class="card" hidden><button onclick="go(5)">Type a command</button><button onclick="openVoice()">Voice ID</button><button onclick="settings()">Settings</button><button onclick="act('hide')">Minimize to tray</button><button onclick="act('exit')">Exit JARVIS</button></div>
+<div id="home">
+<div class="box" id="overview"><h2>AI Core Overview</h2><div class="tiles" id="ov"></div></div>
+<div id="hero"><canvas id="core"></canvas><button id="streaming" onclick="go(5)" hidden></button></div>
+<div class="box" id="intel"><h2>Live Intelligence Feed <em>● Live</em></h2><div id="feed" class="tiles"></div><button class="link" onclick="go(12)">View All Intelligence  ›</button></div>
+<div class="box" id="agentBox"><h2>Active Agents<button onclick="go(8)">View All ›</button></h2><div id="agents"></div></div>
+<div class="box" id="timeline"><h2>Mission Timeline<button onclick="todayCalendar()">Today ⌄</button></h2><div id="missions"></div><button class="link" onclick="todayCalendar()">View Full Schedule  ›</button></div>
+<div class="box" id="quickBox"><h2>Quick Commands</h2><div id="quick"><button data-icon="plus" onclick="editor('task')">Start New Task</button><button data-icon="calendar" onclick="go(3)">Open Calendar</button><button data-icon="mic" onclick="talk()">Start Voice Chat</button><button data-icon="play" onclick="go(11)">Run Workflow</button></div></div>
+<div class="box" id="monitor"><h2>System Monitor</h2><div id="gauges"></div></div>
+<div class="box" id="insights"><h2>Memory Insights</h2><div class="memBody"><div><canvas id="memoryPlot"></canvas><button class="link" onclick="go(13)">View Memory Map ›</button></div><div id="memoryStats"></div></div></div>
+<div class="box" id="providers"><h2>LLM Status <span id="linked"></span></h2><div id="models"></div><button class="link" onclick="settings()">Manage Providers ›</button></div>
+</div>
+<div id="talkbar" class="box">
+<div id="environment"><button data-icon="pin" onclick="settings()"><span>Location<b id="cityLabel"></b></span></button><button onclick="go(1)" data-icon="sun"><span>Weather<b id="weatherLabel"></b></span></button><button data-icon="wifi" onclick="go(1)"><span>Network<b id="netLabel"></b></span></button></div>
+<canvas class="wave leftWave"></canvas>
+<button id="talk" onclick="talk()"><canvas class="wave"></canvas><span>Talk to Jarvis<small id="voiceHint"></small></span><canvas class="wave"></canvas></button>
+<canvas class="wave rightWave"></canvas>
+<button id="briefing" data-icon="play" onclick="go(14)">Executive Briefing</button>
+</div>
+<div id="sub" hidden>
+<div class="row heading"><h1 id="title"></h1><div class="push"></div><span id="date"></span></div>
+<div id="corePage" class="scroll" hidden>
+<div class="box"><h2 data-icon="pulse">System monitor</h2><div id="metrics"></div><p id="temperature"></p></div>
+<div class="box"><h2 data-icon="triangle">AI core</h2><h1 id="phase"></h1><p id="providerText"></p><p id="usage"></p><p id="sky"></p><p id="detail"></p><div class="row wrap"><button onclick="openVoice()">Voice ID</button><button onclick="talk()">Listen</button><button onclick="act('stop')">Stop voice</button><button onclick="act('files')">Files</button><button onclick="go(5,1)">Activity</button></div></div></div>
+<div id="tasks" class="box" hidden><div class="row"><select id="filter" onchange="paintPlan()"><option>All tasks</option><option>Open</option><option>Completed</option></select><div class="push"></div><button onclick="editor('task')" class="primary">＋ New task</button></div><div id="taskList" class="scroll push"></div></div>
+<div id="calendar" hidden><div class="box"><div class="row"><button onclick="monthStep(-1)">‹</button><b id="month"></b><button onclick="monthStep(1)">›</button><div class="push"></div><button onclick="todayCalendar()">Today</button></div><div id="days"></div></div>
+<div class="box"><div class="row wrap"><b id="selectedDate"></b><div class="push"></div><button onclick="editor('meeting')" class="primary">＋ Meeting</button><button onclick="editor('reminder')">＋ Reminder</button></div><div id="agenda" class="scroll push"></div><h3>All running reminders</h3><div id="alerts" class="scroll"></div></div></div>
+<div id="history" class="box" hidden><nav><button onclick="go(5)">Chat</button><button onclick="go(5,1)">Activity</button><button onclick="go(4)">Memory</button><div class="push"></div><button id="addMem" onclick="editor('memory')">＋ Add memory</button></nav><div id="log" class="scroll"></div><div id="draft" class="scroll"></div></div>
+<form id="composer" class="row" onsubmit="event.preventDefault();send()"><button type="button" onclick="act('document')">＋ Document</button><input id="cmd" autocomplete="off" placeholder="Ask JARVIS anything…"><button type="button" onclick="act('stop')">Stop</button><button type="button" data-icon="mic" onclick="talk()" title="Voice chat"></button><button class="primary">Send ↑</button></form>
+<div id="extra" class="box scroll" hidden></div><div id="results" class="box scroll" hidden></div></div></div>
+<dialog id="jobModal"><small>BACKGROUND WORK</small><h1 id="jobHeading"></h1><p class="scroll" id="jobPrompt"></p><select id="runHistory"></select><pre class="scroll" id="jobResult"></pre><div class="row"><button onclick="window.getSelection().selectAllChildren($('jobResult'))">Select result</button><button id="saveResult">Save to Files</button><small id="exportState"></small><div class="push"></div><button class="primary" onclick="$('jobModal').close()">Close</button></div></dialog>
+<dialog id="jobDelete"><h1>Delete assignment</h1><p id="deleteMessage"></p><div class="row"><button onclick="$('jobDelete').close()">Cancel</button><button id="deleteJob">Delete</button></div></dialog>
+<dialog id="entry"><form id="entryForm"><small>JARVIS　 /　 ORGANIZER</small><h1 id="editTitle"></h1><label>Title or description<input required autocomplete="off" maxlength="240" id="itemName"></label><label id="whenRow">Date and time<input id="when" type="datetime-local"></label><p id="message"></p><div class="row"><button type="button" onclick="$('entry').close()">Cancel</button><div class="push"></div><button class="primary">Save</button></div></form></dialog>
+<dialog id="focusPanel"><small>FOCUS MODE</small><h1 id="remaining">25:00</h1><p id="focusInfo">Start a 25-minute focus session. JARVIS will notify you when time is up.</p><div class="row"><button onclick="$('focusPanel').close()">Back</button><div class="push"></div><button id="focusToggle" class="primary" onclick="toggleFocus()">Start focus</button></div></dialog>
+<button hidden id="toast" onclick="this.hidden=true;go(5)"></button><dialog id="voicePanel" style="width:min(590px,94%);padding:32px">
+<small>JARVIS　 /　 LOCAL VOICE ID</small><h1 id="vTitle">Calibrate your voice</h1>
+<p>Sit at your usual distance from the microphone. Turn off music and ask others to stay quiet. Read three lines and one test phrase. Audio stays in memory. Windows encrypts your voice profile on this PC.</p>
+<div class="card" style="padding:22px 20px"><small id="vStep"></small>
+<div id="vPrompt" style="font-size:23px;line-height:1.4;margin:14px 0;color:#e0f9ff"></div>
+<div style="height:4px;background:#163349"><div id="vLevel" style="height:4px;background:#5deaff;transition:width .1s"></div></div>
+<p id="vNote" style="color:#80e3fa;margin-bottom:0"></p></div>
+<p>Voice matching can make mistakes, especially with recordings or similar voices.</p>
+<div class="row" style="flex-wrap:wrap"><button class="primary" id="vStart" onclick="act('calibrate','enroll')">Start calibration</button><button id="vCheck" onclick="act('calibrate','check')">Test my voice</button><button id="vErase" onclick="act('calibrate','erase')">Delete</button><button id="vClose" onclick="closeVoice()">Later</button></div></dialog>
+<dialog id="panel"><div style="float:right;display:flex;gap:8px" id="steps"><b></b><b></b><b></b></div><small id="step"></small><h1 id="heading"></h1>
+<div class="grid" id="page0"><label>Provider<select id="provider" onchange="changeProvider()"><option>OpenAI</option><option>Groq</option></select></label><label>Chat model<input id="model"></label><label class="full">API key · Windows Credential Manager<input type="password" autocomplete="off" id="secret"></label><label>Monthly estimate limit · USD<input id="limit" type="number" min="0" step=".5"></label><label>Budget rate · USD per million tokens<input id="rate" type="number" step=".1"></label>
+<div class="full"><p>You can skip the key for local commands. Use the higher of your model’s input and output rates. This local estimate reserves room for each request. Provider billing may differ. Set the limit to zero to block AI calls. Testing uses your saved budget.</p><button onclick="save('test')">Test AI connection</button> <button onclick="save('remove')">Remove stored key</button></div></div>
+<div class="grid" id="page1"><label>Microphone<select id="mic"></select></label><label>Speech sensitivity<input id="sensitivity" type="range" min="1" max="100"></label><div class="full"><button onclick="act('testmic',[+$('mic').value,+$('sensitivity').value])">Test recognition · 12s</button> <span id="heard"></span><div id="meter"></div></div><label>Voice<select id="voice"><option>Windows</option><option value="en-GB-RyanNeural">Ryan · British male</option><option value="en-GB-SoniaNeural">Sonia · British female</option><option>Silent</option></select></label><div><br><button onclick="act('preview',$('voice').value)">Preview</button> <button onclick="act('stop')">Stop</button></div>
+<label><input type="checkbox" id="wake"> Listen locally for “Jarvis”</label><label><input type="checkbox" id="continuous"> 10-second follow-ups</label>
+<p class="full">Say “Jarvis” and wait for the tone, or say the whole command at once. Vosk listens locally. Recognized commands can go to your AI provider. Ryan and Sonia send spoken replies to Microsoft. Choose Windows for private local playback. Press Ctrl + Alt + J to interrupt and listen.</p></div>
+<div class="grid" id="page2"><label>Preferred name<input id="name"></label><label>Weather city · Open-Meteo<input id="city"></label><label class="full"><input id="startup" type="checkbox"> Start in the tray when I sign in</label><p class="full">Closing the window keeps JARVIS in your system tray. Reminders run while the app is open. Chat and memories are stored locally in SQLite. Recent messages and memories accompany AI requests.</p><div class="full"><button onclick="closePanel();openVoice()">Voice ID</button> <button onclick="act('clear')">Clear chat & activity</button> <button onclick="act('exit')">Exit JARVIS</button></div></div>
+<div id="notice"></div><div class="row"><button onclick="closePanel()">Cancel</button><div class="push"></div><button id="back" onclick="page(idx-1)">Back</button><button class="primary" id="next" onclick="idx<2?page(idx+1):save('save')">Next</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id),txt=(id,t)=>$(id).textContent=t
+let api,config,idx=0,view=0,rev='',historyData,level=0,phase='Idle',lastPlot=0,plots={},lastAlert='',stored=[]
+const act=(a,v=null)=>api.control(a,v)
+function send(){let s=$('cmd').value.trim();if(s){act('send',s);$('cmd').value=''}}
+function changeProvider(reset=true){let p=$('provider').value;if(reset)$('model').value=p==='Groq'?'openai/gpt-oss-20b':'gpt-4o-mini';$('secret').value='';$('secret').placeholder=stored.includes(p)?'Key available · leave blank to keep':'Enter a new '+p+' key'}
+function closePanel(){$('secret').value='';$('panel').close()}
+async function settings(first=false){
+let d=await api.settings();config=d.cfg;stored=d.saved;if(first&&config.ready)return
+$('mic').replaceChildren(new Option('System default',-1),...d.devices.map(([i,n])=>new Option(n,i)))
+for(let [k,v] of Object.entries(config))if($(k))$(k)[typeof v==='boolean'?'checked':'value']=v
+changeProvider(false);page(0);$('panel').showModal()}
+function page(i){idx=i;document.querySelectorAll('#steps b').forEach((b,j)=>b.classList.toggle('done',j<=i));for(let a=0;a<3;a++)$('page'+a).style.display=i===a?'grid':'none'
+txt('step',(config.ready?'SETTINGS':'FIRST RUN')+'　 /　0'+(i+1)+' OF 03');txt('heading',['Connect your AI','Voice & listening','Personalize JARVIS'][i]);$('back').disabled=!i;txt('next',i===2?'Save & finish':'Next　→');txt('notice','')}
+async function save(mode){for(let [k,v] of Object.entries(config))if($(k))config[k]=typeof v==='boolean'?$(k).checked:typeof v==='number'?Number($(k).value):$(k).value
+txt('notice','Working…');try{let s=await api.configure(config,$('secret').value,mode);txt('notice',s);if(s==='Saved')closePanel();else if(s.startsWith('Credential')){$('secret').value='';txt('next','Done');$('next').onclick=()=>{closePanel();location.reload()}}}catch{txt('notice','Unable to apply settings.')}}
+function tab(n){view=n;document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',n===i));render()}
+function el(tag,t,fn){let e=document.createElement(tag);e.textContent=t;if(fn)e.onclick=fn;return e}
+function render(){if(!historyData)return;let l=$('log');l.replaceChildren()
+for(let a of historyData[['chat','actions','memory'][view]]){
+let d=el('div','');d.className='entry '+(view?'':a[0]);d.append(el('small',(view?a[2]:a[0].toUpperCase()+'　'+a[2].slice(11,16))))
+if(view===2){let f=el('input','');f.value=a[1];d.append(f,el('button','Save',async()=>{await act('edit',[a[0],f.value]);rev=''}),el('button','Delete',()=>act('forget',a[0])))}
+else d.append(document.createTextNode(a[1]));l.append(d)}
+if(!l.childElementCount)l.append(el('p',['Type a request or press Ctrl + Alt + J to speak.','Command results will appear here.','Say “Remember that…” to add a preference.'][view]))
+if(!view)l.scrollTop=l.scrollHeight}
+function plot(st){for(let k of ['CPU','RAM','Disk','GPU']){
+if(!plots[k]){let r=el('div',k==='Disk'?'STORAGE':k);r.className='metric';let b=el('b','—'),c=el('canvas','');c.width=420;c.height=82;c.className='plot';r.append(b);$('metrics').append(r,c);plots[k]={b,c,v:[]}}
+let {b,c,v}=plots[k];if(st[k]==null)continue;b.textContent=st[k]+'%';v.push(st[k]);if(v.length>46)v.shift()
+let g=c.getContext('2d');g.clearRect(0,0,420,82);g.beginPath();v.forEach((n,i)=>g.lineTo(418-(v.length-1-i)*9,79-n*.75));g.strokeStyle='#49d5ff';g.lineWidth=2;g.stroke();g.lineTo(418,82);g.lineTo(418-(v.length-1)*9,82);g.fillStyle='#26c7fd19';g.fill()}
+txt('temperature',st.GPU_C!=null?'GPU  /  '+st.GPU_C+' °C':'GPU TEMP  /  —')}
+async function openVoice(){await act('calibrate','pause');$('voicePanel').showModal()}
+async function closeVoice(){await act('calibrate','resume');$('voicePanel').close()}
+$('voicePanel').oncancel=e=>{e.preventDefault();closeVoice()}
+function drawVoice(d){
+let v=d.owner,b=!!v.mode
+txt('vTitle',b?'Read aloud':v.saved?'Your voice profile':'Calibrate your voice')
+txt('vStep',b?(v.step===4?'VERIFICATION':'SAMPLE '+v.step+' OF 3'):v.saved?'PROFILE SAVED':'SETUP')
+txt('vPrompt',b?v.prompt:v.saved?'Say “Jarvis” before your command.':'Ready when you are.')
+txt('vNote',v.note);$('vLevel').style.width=d.level*100+'%'
+$('vStart').hidden=b;txt('vStart',v.saved?'Recalibrate':'Start calibration')
+$('vCheck').hidden=$('vErase').hidden=b||!v.saved
+txt('vClose',b?'Cancel':v.saved?'Done':'Later')
+if(v.done&&v.saved&&$('voicePanel').open&&!window.resumeTimer){window.resumeTimer=setTimeout(()=>{window.resumeTimer=null;if($('voicePanel').open&&$('vClose').textContent==='Done')closeVoice()},5000)}
+}
+const paths={
+grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+triangle:'M10 4Q12 1 14 4L22 18Q23 21 20 21H4Q1 21 2 18Z M12 3V14L5 21',
+task:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2 M7 12l4 4 6-7',
+calendar:'M5 5h14q2 0 2 2v13H3V7q0-2 2-2 M7 2v5m10-5v5M3 10h18 M7 13h1m3 0h1m3 0h1M7 17h1m3 0h1m3 0h1',
+memory:'M2 6a10 4 0 1 0 20 0a10 4 0 1 0 -20 0M2 6v12a10 4 0 0 0 20 0V6M2 12a10 4 0 0 0 20 0',
+chat:'M6 4h12q4 0 4 4v7q0 3-4 3H9l-6 4V8q0-4 3-4Z',
+gear:'M9 4l1-2h4l1 2 2 1 2-1 2 3-1 2 1 2 2 1-1 4-3 0-2 2v3l-4 1-1-2-3-1-2 2-3-3 1-2-1-2-3-1 1-4h3l1-2-1-2 3-2Z M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0',
+search:'M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M15 15l6 6',
+mic:'M8 6a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0Z M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M8 22h8',
+audio:'M2 11v3m4-8v12m4-16v20m4-16v12m4-10v9m4-6v3',
+check:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M7 12l4 4 6-7',
+plus:'M12 3v18M3 12h18',pulse:'M1 13h5l3-10 6 18 3-10 2 2h3',
+user:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M9 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 19Q6 14 12 14T18 19',
+bell:'M10 20q2 5 4 0 M3 18q3-3 3-9a6 6 0 0 1 12 0q0 6 3 9Z M12 1v2',
+stack:'M2 8l10-5 10 5-10 5Z M2 14l10 6 10-6',
+wifi:'M2 8q10-9 20 0M5 12q7-6 14 0M8 16q4-4 8 0M11 20h2',
+focus:'M3 8V5q0-2 2-2h4m6 0h4q2 0 2 2v3m0 8v3q0 2-2 2h-4m-6 0H5q-2 0-2-2v-3 M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+nodes:'M9 5a3 3 0 1 0 6 0a3 3 0 1 0-6 0M1 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M17 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 15l5-8m4 0 5 8M7 18h10',
+keyboard:'M2 5h20v14H2zM6 9h1m3 0h1m3 0h1m3 0h.1M6 12h1m3 0h1m3 0h1m3 0h.1M8 16h8'}
+function icon(n){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[n]+'"/></svg>'}
+Object.assign(paths,{
+bot:'M12 3v3m-7 1h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2M8 12v2m8-2v2M1 12v3m22-3v3',
+book:'M5 4q0-2 3-2h10v16H7a2 2 0 0 0 0 4h12M5 4v16M9 7h5M9 11h5',
+bolt:'M13 2L4 14h7l-1 8 10-13h-8Z',
+play:'M6 3l14 9-14 9Z',pin:'M12 22Q4 14 4 9a8 8 0 0 1 16 0Q20 14 12 22ZM9 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+sun:'M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+code:'M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18',globe:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 2c-6 4-6 16 0 20 6-4 6-16 0-20M2 12h20',
+files:'M2 5h8l3 3h9v12H2z',screen:'M2 4h20v13H2zM12 17v4M8 21h8',
+tools:'M15 3a6 6 0 0 0-6 8l-7 7 4 4 7-7a6 6 0 0 0 8-7l-4 4-5-5z',
+flow:'M2 3h7v7H2zM15 14h7v7h-7zM5 10v7h10M9 6h9v8'})
+const titles=['Command Center','AI Core','Tasks','Calendar','Memory','Conversations','Settings','Search results','Agents','Knowledge Base','Tools & Skills','Workflows','Intelligence Feed','Memory Map','Executive Briefing']
+let pageId=0,data=null,items=[],chosen=new Date(),currentEdit,providerReady=false,agendaRev='',latest=0
+const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+const day=t=>dateKey(new Date(t*1000)),when=t=>new Date(t*1000).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})
+const btn=(name,fn)=>el('button',name,fn)
+const routeIds=[0,1,8,2,3,4,5,9,10,11]
+routeIds.forEach((i,j)=>{let b=btn(titles[i],()=>go(i));b.dataset.icon=['grid','triangle','bot','files','calendar','memory','chat','book','tools','flow'][j];if([2,5,10].includes(i)){let count=el('b','');count.id='b'+i;b.append(count)}$('routes').append(b)})
+document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
+function setLabel(id,t){let b=$(id);if(b.dataset.label!==t){b.dataset.label=t;b.replaceChildren(b.firstChild,document.createTextNode(t))}}
+for(let k of ['CPU','RAM','Disk']){
+ let b=btn('',()=>go(1));b.innerHTML='<div class="dial" id="g'+k+'">'+k+'<b id="p'+k+'">—</b></div>';$('gauges').append(b)}
+function toggleMenu(){$('userMenu').hidden=!$('userMenu').hidden}
+document.addEventListener('click',e=>{if(!e.target.closest('#account'))$('userMenu').hidden=true})
+function go(i,n=0){
+ if(i===6){settings();return}
+ pageId=i
+ if(i!==7)$('query').value=''
+ Array.from($('routes').children).forEach((b,j)=>b.classList.toggle('current',routeIds[j]===i))
+ $('home').hidden=i!==0;$('sub').hidden=i===0;txt('title',titles[i]||'Search results')
+ for(let [id,on] of Object.entries({corePage:i===1,tasks:i===2,calendar:i===3,history:i===4||i===5,composer:i===5,results:i===7,extra:i>=8,addMem:i===4}))$(id).hidden=!on
+ if(i>=8)openExtra(i)
+ if(i===0&&historyData)requestAnimationFrame(()=>chart($('memoryPlot')))
+ if(i===4||i===5)tab(i===4?2:n)
+ if(i===2||i===3)paintPlan()
+ if(i===5&&n===0)$('cmd').focus()
+
+}
+function talk(){if(!data?.owner.saved){openVoice();return}if(phase==='Speaking'){act('stop')}act('mic')}
+function todayCalendar(){chosen=new Date();go(3)}
+function monthStep(n){chosen=new Date(chosen.getFullYear(),chosen.getMonth()+n,1);paintPlan()}
+function line(name,sub){let r=el('div','');r.className='line';let t=el('div',name);t.className='push';if(sub)t.append(el('small',sub));r.append(t);return r}
+async function plan(op,item){items=await api.plan(op,item);paintPlan();if(data){lastDash='';dashboard(data)}}
+function entryRow(a){
+ let [id,kind,title,due,done]=a,r=line(title,due?when(due):'')
+ if(kind==='task'){let c=el('input','');c.type='checkbox';c.checked=!!done;c.onchange=()=>plan('toggle',{id});if(done)r.firstChild.classList.add('doneText');r.prepend(c)}
+ r.append(btn('Edit',()=>editor(kind,a)),btn('Delete',()=>plan('remove',{id})))
+ return r}
+function paintPlan(){
+ let l=$('taskList');l.replaceChildren()
+ for(let a of items)if(a[1]==='task'&&(!$('filter').selectedIndex||a[4]===$('filter').selectedIndex-1))l.append(entryRow(a))
+ if(!l.childElementCount)l.append(el('p','No tasks in this view.'))
+ let y=chosen.getFullYear(),m=chosen.getMonth(),k=dateKey(chosen),now=dateKey(new Date()),days=$('days'),agenda=$('agenda')
+ days.replaceChildren();agenda.replaceChildren();txt('month',chosen.toLocaleDateString([],{month:'long',year:'numeric'}));txt('selectedDate',chosen.toLocaleDateString([],{month:'short',day:'numeric'}))
+ let marked=new Set(items.filter(a=>a[3]).map(a=>day(a[3])));for(let a of data?.alerts||[])marked.add(day(a[1]))
+ for(let n of ['Su','Mo','Tu','We','Th','Fr','Sa'])days.append(el('small',n))
+ let offset=new Date(y,m,1).getDay()
+ for(let i=0;i<offset;i++)days.append(el('span',''))
+ for(let i=1;i<=new Date(y,m+1,0).getDate();i++){
+  let d=new Date(y,m,i),key=dateKey(d),b=btn(i,()=>{chosen=d;paintPlan()})
+  b.className=(key===now?'today ':'')+(key===k?'sel ':'')+(marked.has(key)?'has':'');days.append(b)}
+ for(let a of items)if(a[3]&&day(a[3])===k)agenda.append(entryRow(a))
+ for(let [id,t,s] of data?.alerts||[])if(day(t)===k)agenda.append(line(s,'Reminder · '+when(t)))
+ if(!agenda.childElementCount)agenda.append(el('p','Nothing scheduled for this date.'))
+}
+function editor(kind,a){
+ currentEdit={kind,id:a?.[0]||0}
+ txt('editTitle',(a?'Edit ':'New ')+kind);txt('message',kind==='task'?'Date and time are optional.':kind==='memory'?'Saved preferences accompany AI requests.':'')
+ $('itemName').value=a?.[2]||'';$('whenRow').hidden=kind==='memory';$('when').required=['meeting','reminder'].includes(kind)
+ let d=a?.[3]?new Date(a[3]*1000):new Date(chosen);if(!a?.[3]){d.setHours(9,0);if(dateKey(d)===dateKey(new Date()))d=new Date(Date.now()+3600000)}
+ $('when').value=(kind==='task'&&!a?.[3])||kind==='memory'?'':dateKey(d)+'T'+d.toTimeString().slice(0,5)
+ $('entry').showModal();$('itemName').focus()
+}
+$('entryForm').onsubmit=async e=>{
+ e.preventDefault();let {kind,id}=currentEdit,title=$('itemName').value.trim(),due=$('when').value?new Date($('when').value).getTime()/1000:null
+ if(!title||kind==='reminder'&&due<=Date.now()/1000){txt('message','Enter a title and choose a future reminder time.');return}
+ try{if(due)chosen=new Date(due*1000);await plan(kind,{title,id,due});$('entry').close();if(kind==='memory')rev=''}catch{txt('message','Could not save this entry. Please retry.')}
+}
+function focusAlert(){return data?.alerts.find(a=>a[2]==='Focus session complete')}
+function focusMode(){$('focusPanel').showModal();clockTick()}
+async function toggleFocus(){let a=focusAlert();if(a)await act('cancel',a[0]);else await plan('reminder',{title:'Focus session complete',due:Date.now()/1000+1500});$('focusPanel').close()}
+function search(){
+ let q=$('query').value.trim().toLowerCase()
+ if(!q){go(0);return}
+ go(7);let l=$('results');l.replaceChildren()
+ function result(name,fn){if(l.childElementCount<80&&name.toLowerCase().includes(q)){let b=btn(name.slice(0,260),fn);b.className='hit';l.append(b)}}
+ titles.forEach((t,i)=>{if(i!==7)result(t,()=>go(i))})
+ for(let [,title,desc,fn] of [...skills,...agents,...flows])result(title+' · '+desc,fn)
+ items.forEach(a=>result(a[1]+' · '+a[2],()=>editor(a[1],a)))
+ for(let [i,key] of ['chat','actions','memory'].entries())(historyData?.[key]||[]).forEach((a,j)=>result(key+' · '+a[1],()=>{go(i===2?4:5,i);$('log').children[j]?.scrollIntoView({block:'center'})}))
+ for(let a of data?.alerts||[])result('Reminder · '+a[2],()=>{chosen=new Date(a[1]*1000);go(3)})
+ if(!l.childElementCount)l.append(el('p','No matching local results.'))
+}
+$('query').oninput=search
+document.onkeydown=e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape')go(0);if(e.ctrlKey&&e.key.toLowerCase()==='k'){$('query').focus();e.preventDefault()}}
+go(0)
+
+
+let last=0,angle=0,amp=0,frame=0
+const tau=Math.PI*2,canvas=$('core'),ctx=canvas.getContext('2d')
+const points=Array.from({length:230},(_,i)=>{let y=(i+.5)/115-1,r=Math.sqrt(1-y*y),a=i*2.3999632297;return [Math.cos(a)*r,y,Math.sin(a)*r]})
+const edges=[]
+points.forEach(([x,y,z],i)=>{for(let j=0;j<i;j++){let b=points[j];if((x-b[0])**2+(y-b[1])**2+(z-b[2])**2<.104)edges.push([i,j])}})
+function fit(c){
+ let d=Math.min(2,Math.max(1.35,devicePixelRatio)),w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d)
+ if(w!==c.width||h!==c.height){c.width=w;c.height=h}
+ return [w,h]
+}
+function waves(c,t){
+ let [w,h]=fit(c),g=c.getContext('2d');g.clearRect(0,0,w,h)
+ let n=c.id?25:33
+ g.strokeStyle='#78faff';g.lineWidth=Math.max(2,w/114);g.lineCap='round';g.shadowColor='#00edff';g.shadowBlur=h*.14
+ for(let i=0;i<n;i++){
+ let x=(i/(n-1)-.5)*2,r=h*(.012+(.22+.22*amp)*Math.exp(-x*x*6)*(.64+.36*Math.cos(i*2.6+t*3))*(.8+.2*Math.sin(i+t*4)))
+ g.beginPath();g.moveTo(w*(.5+.47*x),h*.5-r);g.lineTo(w*(.5+.47*x),h*.5+r);g.stroke()}
+}
+function draw(ms){
+ requestAnimationFrame(draw)
+ if(document.hidden||ms-last<(phase==='Idle'?54:32))return
+ angle+=Math.min(80,ms-last)*.001*(phase==='Thinking'?1.1:phase==='Executing'?.8:.16);last=ms;frame++
+ amp+=((data?.live||phase==='Speaking'?level:0)-amp)*.38
+ let t=ms/1000
+ if(!$('signal').hidden)waves($('signal'),t)
+ if(pageId!==0)return
+ document.querySelectorAll('#talkbar canvas').forEach(c=>waves(c,t))
+ let [w,h]=fit(canvas),g=ctx,s=Math.min(w/688,h/308)
+ g.resetTransform();g.clearRect(0,0,w,h);g.translate(w*.5,h*.505);g.scale(s,s)
+ let accent=phase==='Error'?'255,78,95':'17,222,255',c=a=>'rgba('+accent+','+a+')'
+ function glow(x,y,r,a){let d=g.createRadialGradient(x,y,0,x,y,r);d.addColorStop(0,c(a));d.addColorStop(.38,c(a*.32));d.addColorStop(1,c(0));g.fillStyle=d;g.fillRect(x-r,y-r,r*2,r*2)}
+ function ellipse(x,y,rx,ry,tilt,start,end,col,l=1){g.beginPath();g.ellipse(x,y,rx,ry,tilt,start,end);g.strokeStyle=col;g.lineWidth=l;g.stroke()}
+ function line(x,y,u,v,col,l=1){g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.lineWidth=l;g.strokeStyle=col;g.stroke()}
+ function star(x,y,b){glow(x,y,12*b,.92);glow(x,y,5*b,1);g.fillStyle='white';g.beginPath();g.arc(x,y,1.05*b,0,tau);g.fill()}
+ glow(0,20,289,.23+amp*.25)
+ for(let i=0;i<90;i++){g.fillStyle=c(.08+.18*Math.cos(i+t));g.fillRect(320*Math.sin(i*13.2+t*.04),144*Math.cos(i*23+t*.06),1.2,1.2)}
+ ellipse(0,0,348,139,0,0,tau,c(.105),.85)
+ for(let i=0;i<12;i++){
+  let r=96+i*11;g.setLineDash([2,4]);g.lineDashOffset=angle*r*(i%2?1:-1)
+  ellipse(0,118,r,r*.095,0,0,tau,c(.37),.85)
+ }g.setLineDash([])
+ g.save();g.translate(0,125);g.scale(1,.12);glow(0,0,241,.95);g.restore()
+ for(let j=0;j<3;j++){
+  let a=[-.48,0,-.125][j]+Math.sin(angle+j)*.065
+  ellipse(0,0,244-j*21,[23,47,105][j],a,0,tau,c(.29),1)
+ }
+ let radius=135+Math.sin(t*1.6)*1.3+amp*5
+ let globe=g.createRadialGradient(0,0,10,0,0,radius)
+ globe.addColorStop(0,'#103355');globe.addColorStop(.66,'#071b34');globe.addColorStop(.91,'#061627');globe.addColorStop(1,'#135471')
+ g.beginPath();g.arc(0,0,radius,0,tau);g.fillStyle=globe;g.fill()
+ let ca=Math.cos(angle),sa=Math.sin(angle)
+ let p=points.map(([x,y,z])=>{let u=x*ca-z*sa,v=z*ca+x*sa;return [u*radius,(y*.97+v*.243)*radius,v*.97-y*.243]})
+ g.save();g.clip()
+ for(let [i,j] of edges){
+  let [x,y,z]=p[i],[u,v,b]=p[j],d=(z+b)/2
+  line(x,y,u,v,c(d<0?.06:.16+.32*(1-d)),d<0?.55:.86)}
+ for(let i=0;i<p.length;i++){
+  let [x,y,z]=p[i];if(z<-.04)continue
+  let b=.54+.33*Math.sin(i*17+t*1.6)+.37*(1-z)
+  if(i%16===0)star(x,y,b*.85);else{g.fillStyle=c(.9);g.fillRect(x-1,y-1,1.8,1.8)}
+ }
+ g.restore()
+ ellipse(0,0,radius,radius,0,0,tau,c(.46),1.1)
+ for(let j=0;j<3;j++){
+  let a=[-.48,0,-.125][j]+Math.sin(angle+j)*.065,r=244-j*21,b=[23,47,105][j],h=angle*(j%2?-1.8:2.1)+[2.75,.63,4.8][j]
+  ellipse(0,0,r,b,a,.03,Math.PI,'#83ecff69',1.05)
+  for(let z of [h,h+Math.PI]){let x=r*Math.cos(z),y=b*Math.sin(z)
+   if(z%tau<Math.PI||Math.abs(x)>radius)star(x*Math.cos(a)-y*Math.sin(a),y*Math.cos(a)+x*Math.sin(a),2.1)}
+ }
+ if(phase==='Listening')ellipse(0,0,145+t*32%48,145+t*32%48,0,0,tau,c(1-(t*32%48)/48),2)
+ if(['Thinking','Executing'].includes(phase))ellipse(0,0,154,154,0,angle*3,angle*3+1.7,c(.97),3)
+ let shade=g.createLinearGradient(0,-55,0,62);shade.addColorStop(0,'#00101a00');shade.addColorStop(.33,'#082a4580');shade.addColorStop(.7,'#082a4580');shade.addColorStop(1,'#00101a00')
+ g.fillStyle=shade;g.fillRect(-134,-68,268,138)
+ g.textAlign='center';g.fillStyle='#40eeff';g.shadowBlur=13;g.shadowColor='#00edff';g.font='650 41px Segoe UI';g.fillText('J  A  R  V  I  S',0,-12,224)
+ line(-95,1,95,1,c(.28))
+ g.font='600 18px Segoe UI';g.fillText(phase==='Idle'?'A  I    C  O  R  E':phase.toUpperCase().split('').join(' '),0,27);g.font="600 12px Segoe UI";g.fillStyle="#b7ffff";g.fillText(data?.provider?.toUpperCase()||"",0,51)
+ g.shadowBlur=0
+}
+requestAnimationFrame(draw)
+
+function clockTick(){
+ let d=new Date(),h=d.getHours()
+ txt('clock',d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).toLowerCase())
+ txt('date',d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}).toUpperCase())
+ txt('today',d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))
+ let a=focusAlert(),s=a?Math.max(0,Math.ceil(a[1]-Date.now()/1000)):1500,time=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')
+ txt('remaining',time);txt('focusToggle',a?'End session':'Start focus')
+ txt('focusInfo',a?'Your focus timer is running.':'Start a 25-minute focus session. JARVIS will notify you when time is up.')
+ setLabel('focusBtn',a?'Focus '+time:'Focus Mode')
+}
+let savedProviders=[],locationName='',lastDash='',lastStats='',daily=[],intelRows=[]
+const direct=(text)=>{go(5);$('cmd').value=text;send()}
+function compose(text){
+ go(5);if(!$('cmd').value.trim())$('cmd').value=text;$('cmd').focus()
+}
+const agents=[
+ ['code','Coding Agent','Draft a coding question for your selected model.',()=>compose('Help me write code for ')],
+ ['search','Research Agent','Start a research request in Conversations.',()=>compose('Research the latest news about ')],
+ ['memory','Memory Agent','Review and update personal preferences.',()=>go(4)],
+ ['globe','Browser Agent','Prepare a Google search. Enter a topic and send.',()=>compose('Search Google for ')],
+ ['task','Task Agent','Review tasks, deadlines and progress.',()=>go(2)],
+ ['gear','System Agent','Inspect current resource usage and diagnostics.',()=>go(1)]]
+agents.forEach((agent,j)=>agent[3]=()=>showWorker(j))
+const skills=[
+ ['task','Create task','Add a local task and optional deadline.',()=>editor('task')],
+ ['calendar','Schedule meeting','Add a meeting to your calendar.',()=>editor('meeting')],
+ ['bell','Set reminder','Schedule a Windows notification.',()=>editor('reminder')],
+ ['focus','Focus timer','Start or cancel a 25-minute session.',focusMode],
+ ['mic','Voice ID','Enroll, check, or delete your voice profile.',openVoice],
+ ['audio','Voice chat','Use the microphone for a command.',talk],
+ ['files','Open files','Open your JARVIS files in Explorer.',()=>act('files')],
+ ['book','Summarize document','Choose a supported text, Word or PDF file.',()=>act('document')],
+ ['search','Google search','Enter a search term in Conversations.',()=>compose('Search Google for ')],
+ ['play','YouTube search','Find videos by topic.',()=>compose('Search YouTube for ')],
+ ['screen','Screenshot','Save your primary monitor after a short delay.',()=>direct('take a screenshot')],
+ ['pulse','System diagnostics','Get a report of current CPU, RAM, GPU and storage.',()=>direct('diagnostics')],
+ ['sun','Weather','Get current weather for your saved city.',()=>direct('weather today')],
+ ['memory','Add memory','Save a preference with confirmation.',()=>editor('memory')],
+ ['audio','Media controls','Prepare a playback command for review.',()=>compose('pause music')],
+ ['bolt','Open an app','Type an installed app name and press Send.',()=>compose('open ')],
+ ['nodes','Command history','Look up actions and their results.',()=>go(5,1)],
+ ['gear','AI settings','Select your provider, model and budget.',settingsFromMenu]]
+function settingsFromMenu(){go(6)}
+const flows=[
+ ['focus','Deep work','Start a 25-minute timer and open your unfinished tasks.',async()=>{if(!focusAlert())await plan('reminder',{title:'Focus session complete',due:Date.now()/1000+1500});$('filter').selectedIndex=1;go(2)}],
+ ['calendar','Plan my day','Review today’s meetings, outstanding tasks and reminders in one briefing.',()=>go(14)],
+ ['book','Document review','Open Conversations and choose a document to summarize with confirmation.',()=>{go(5);act('document')}],
+ ['pulse','System check','Run diagnostics and show the measured results in Conversations.',()=>direct('diagnostics')],
+ ['task','Task review','Filter to completed work and review it in Tasks.',()=>{$('filter').selectedIndex=2;go(2)}],
+ ['memory','Recall and review','Open your saved knowledge and focus the local search box.',()=>{go(9);$('kbQuery').focus()}]]
+function catalog(rows,heading,desc){
+ const box=$('extra');box.replaceChildren(el('h2',heading),el('p',desc))
+ const grid=el('div','');grid.className='catalog'
+ rows.forEach(([k,name,blurb,fn])=>{let b=btn('',fn);b.innerHTML=icon(k);let s=el('strong',name);s.append(el('small',blurb));b.append(s);grid.append(b)})
+ box.append(grid)
+}
+function knowledge(){
+ let box=$('extra'),bar=el('div','');bar.className='row';let q=el('input','');q.id='kbQuery';q.className='push';q.placeholder='Find a saved memory or conversation…'
+ bar.append(q,btn('Add memory',()=>editor('memory')),btn('Summarize file',()=>{go(5);act('document')}))
+ const list=el('div','')
+ box.replaceChildren(el('h2','Local knowledge'),bar,list)
+ function filter(){
+  list.replaceChildren();let count=0
+  for(let key of ['memory','chat']){
+   let rows=historyData?.[key]||[]
+   for(let j=0;j<rows.length;j++){
+    let i=key==='chat'?rows.length-1-j:j,a=rows[i]
+    if(!a[1].toLowerCase().includes(q.value.toLowerCase()))continue
+    let r=line(a[1].slice(0,250)+(a[1].length>250?'…':''),(key==='chat'?a[0]:'Memory')+' · '+a[2])
+    r.append(btn('Open',()=>{go(key==='chat'?5:4);$('log').children[i]?.scrollIntoView({block:'center'})}))
+    list.append(r);count++
+   }
+  }
+  if(!count)list.append(el('p','No matching memories or messages.'))
+ }
+ q.oninput=filter;filter()
+}
+function openExtra(i){
+ let box=$('extra');box.replaceChildren()
+ if(i===8)jobConsole()
+ if(i===9)knowledge()
+ if(i===10)catalog(skills,'Available tools','Use a local action or prepare a request to review before sending.')
+ if(i===11)catalog(flows,'Run a workflow','Choose a routine to start it now.')
+ if(i===12||i===14){
+  let isBrief=i===14
+  box.append(el('h2',isBrief?'Today’s briefing':'Intelligence and notifications'))
+  if(isBrief)box.append(el('p',new Date().toLocaleDateString([],{dateStyle:'full'})+'  ·  '+(data?.sky||'Weather unavailable')))
+  let pending=items.filter(a=>a[1]==='task'&&!a[4])
+  for(let [,t,sub,tag,fn] of intelRows){let r=line(t,sub);r.append(btn('Open',fn));box.append(r)}
+  box.append(el('h2','Today’s schedule'))
+  if(!daily.length)box.append(el('p','Nothing scheduled today.'))
+  for(let a of daily){let r=line(a.title,when(a.time));r.append(btn('Calendar',todayCalendar));box.append(r)}
+  if(pending.length){box.append(el('h2','Open tasks'));for(let a of pending)box.append(entryRow(a))}
+  box.append(btn('New task',()=>editor('task')),btn('Open calendar',todayCalendar))
+ }
+ if(i===13){
+  box.append(el('h2','Memory map'),el('p','Your saved preferences, recent conversations and command history. Select a category to explore it.'))
+  let map=el('canvas','');map.style.cssText='width:100%;height:24vh';box.append(map)
+  requestAnimationFrame(()=>chart(map))
+  for(let [k,title,fn] of [['memory','Saved memories',()=>go(4)],['chat','Recent messages',()=>go(5)],['actions','Recent tool calls',()=>go(5,1)]]){
+   let r=line(title+'  ·  '+(historyData?.[k].length||0),'');r.append(btn('Explore',fn));box.append(r)}
+ }
+}
+function tile(k,t,sub,fn,badge){
+ let b=btn('',fn);b.className='tile';b.innerHTML=icon(k);let content=el('strong',t);content.append(el('small',sub));b.append(content);if(badge)b.append(el('label',badge));b.title=t+' · '+sub;return b
+}
+function chart(c){
+ let [w,h]=fit(c);if(!w||!h)return
+ let g=c.getContext('2d'),counts=Array(14).fill(0),dates=[]
+ for(let j=13;j>=0;j--){let d=new Date();d.setDate(d.getDate()-j);dates.push(dateKey(d))}
+ for(let a of [...historyData.chat,...historyData.actions,...historyData.memory]){let n=dates.indexOf(a[2].slice(0,10));if(n>=0)counts[n]++}
+ let max=Math.max(1,...counts),points=counts.map((val,n)=>[w*(.05+.9*n/13),h*(.81-.62*Math.log1p(val)/Math.log1p(max))])
+ c.title='Local activity over 14 days · '+counts.join(' / ')
+ g.clearRect(0,0,w,h);g.beginPath();points.forEach(([x,y])=>g.lineTo(x,y));g.strokeStyle='#4cc4dca6';g.lineWidth=1.6;g.stroke()
+ points.forEach(([x,y],i)=>{g.fillStyle=counts[i]?'#bdffff':'#3880a2';g.shadowColor='#00cfff';g.shadowBlur=counts[i]?10:2;g.beginPath();g.arc(x,y,Math.max(2,w*.006),0,tau);g.fill()})
+}
+function dashboard(d){
+ let st=d.stats,now=dateKey(new Date()),pending=items.filter(a=>a[1]==='task'&&!a[4]),late=pending.filter(a=>a[3]&&a[3]*1000<Date.now())
+ let count=historyData?.messages||0,memory=historyData?.memory.length||0,active=phase==='Thinking'||phase==='Executing'
+ let voiceState=!d.owner.saved?'Set up voice':d.muted?'Muted':d.live?'Online':phase==='Speaking'?'Speaking':'Idle'
+ $('streaming').hidden=!d.text;txt('streaming',d.text.slice(-125))
+ txt('username',d.name||'Operator');txt('status',phase==='Idle'?'Online':phase);txt('sidestate',voiceState==='Online'?'Listening…':voiceState)
+ txt('voiceHint',phase==='Idle'?(d.live?'Listening…':voiceState):phase)
+ txt('providerText',d.provider+'  /  '+d.model)
+ txt('netLabel',navigator.onLine?'Online':'Offline')
+ txt('cityLabel',locationName||'Set city')
+ txt('weatherLabel',d.sky?.includes('°')?d.sky.slice(Math.max(0,d.sky.search(/-?\d+°/))):locationName?'Unavailable':'Set city')
+ $('weatherLabel').parentElement.title=d.sky||'Weather'
+ for(let k of ['CPU','RAM','Disk']){
+  $('g'+k).style.setProperty('--p',(st[k]||0)+'%');txt('p'+k,st[k]==null?'—':Math.round(st[k])+'%')}
+ txt('b2',pending.length);txt('b5',count);txt('b10',skills.length)
+ let key=JSON.stringify([d.rev,phase,st.CPU!=null,now,items,d.alerts,voiceState,savedProviders,d.provider,d.model,d.usage,navigator.onLine,Math.floor(Date.now()/60000)])
+ if(key===lastDash){if($('cpuFeed'))$('cpuFeed').firstChild.nodeValue='CPU usage '+(st.CPU==null?'pending':Math.round(st.CPU)+'%');return}
+ lastDash=key
+ let ready=savedProviders.includes(d.provider)
+ $('ov').replaceChildren(...[
+ ['triangle','AI Core',active?phase:'Active',()=>go(1)],
+ ['memory','Memory',memory+' stored',()=>go(4)],
+ ['mic','Voice',voiceState,openVoice],
+ ['bot','Agents',agents.length+' tools',()=>go(8)],
+ ['nodes','LLMs',savedProviders.length+' configured',settingsFromMenu],
+ ['check','System',st.CPU==null?'Starting':'Monitoring',()=>go(1)]].map(a=>tile(...a)))
+ let next=d.alerts[0],meeting=items.find(a=>a[1]==='meeting'&&a[3]*1000>=Date.now())
+ intelRows=[
+ ['calendar',meeting?meeting[2]:'Calendar overview',meeting?when(meeting[3]):'No upcoming meetings','INFO',()=>go(3)],
+ ['task',late.length?late.length+' overdue tasks':pending.length+' open tasks',late.length?'Review deadlines':'Task list',late.length?'WARN':'INFO',()=>go(2)],
+ ['chat',count+(count===1?' message today':' messages today'),'Conversations','CHAT',()=>go(5)],
+ ['bell',next?next[2]:'No reminders pending',next?when(next[1]):'Add a reminder',next?'NEXT':'TIP',()=>next?go(3):editor('reminder')],
+ ['pulse','CPU usage '+(st.CPU==null?'pending':Math.round(st.CPU)+'%'),'System monitor','LIVE',()=>go(1)],
+ ['mic',d.owner.saved?'Voice ID enrolled':'Voice setup required',d.owner.saved?voiceState:'Calibrate your voice',d.owner.saved?'INFO':'SET UP',openVoice]]
+ $('feed').replaceChildren(...intelRows.map(a=>tile(a[0],a[1],a[2],a[4],a[3])));$('feed').children[4].querySelector('strong').id='cpuFeed'
+ $('agents').replaceChildren(...agents.map(([k,t],j)=>tile(k,t,agentState(j),()=>showWorker(j))))
+ updateTiles()
+ daily=items.filter(a=>a[3]&&day(a[3])===now).map(a=>({title:a[2],time:a[3],done:a[4],fn:()=>editor(a[1],a)}))
+ for(let a of d.alerts)if(day(a[1])===now)daily.push({title:a[2],time:a[1],fn:todayCalendar})
+ daily.sort((a,b)=>a.time-b.time)
+ let l=$('missions');l.replaceChildren()
+ for(let x of daily.slice(0,4)){
+  let b=btn('',x.fn),dt=new Date(x.time*1000)
+  b.append(el('time',dt.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false})),el('i',''),el('b',x.title),el('small',x.done?'Done':dt<new Date()?'Past':'Due'));l.append(b)
+ }
+ if(!daily.length){let r=el('div','No events today');r.className='empty';r.append(btn('＋ Schedule meeting',()=>editor('meeting')));l.append(r)}
+ $('memoryStats').replaceChildren()
+ for(let [k,v] of [['Memories',memory],['Today’s turns',count],['Tool calls',historyData?.actions.length||0]]){
+  let s=el('div','');s.append(el('small',k),el('b',v));$('memoryStats').append(s)}
+ if(pageId===0&&historyData)chart($('memoryPlot'))
+ txt('linked',savedProviders.length+' configured')
+ let models=[['nodes','OpenAI',savedProviders.includes('OpenAI')?'Key saved':'Not linked'],['bolt','Groq',savedProviders.includes('Groq')?'Key saved':'Not linked'],['triangle','AI model',d.model],['user','Provider',d.provider],['audio','Speech',currentVoice],['mic','Recognition','Local Vosk'],['stack','Token usage',d.usage[0].toLocaleString()],['pulse','Est. spend','$'+d.usage[1].toFixed(4)],['focus','Monthly limit','$'+budget]]
+ $('models').replaceChildren(...models.map(([k,t,v],j)=>{let b=tile(k,t,v,j===5?openVoice:j===2||j===6||j===7?()=>go(1):settingsFromMenu);if(v==='Key saved'||j===3||j===5)b.classList.add('enabled');return b}))
+ if(pageId===9&&$('kbQuery'))$('kbQuery').oninput()
+ if([12,13,14].includes(pageId))openExtra(pageId)
+}
+let currentVoice='—',budget='—'
+function refreshConfig(){api.settings().then(o=>{savedProviders=o.saved;locationName=o.cfg.city;currentVoice=o.cfg.voice.replace('en-GB-','').replace('Neural','');budget=o.cfg.limit;lastDash=''})}
+window.addEventListener('resize',()=>{if(historyData&&pageId===0)chart($('memoryPlot'))})
+
+
+async function tick(){
+ try{
+ let d=data=await api.snapshot();drawVoice(d);level=d.level;phase=d.state
+ txt('phase',phase.toUpperCase());txt('detail',d.muted?'Microphone muted':d.status);txt('draft',view?'':d.text);$('draft').scrollTop=1e6;txt('sky',d.sky);txt('heard',d.status);$('meter').style.width=level*100+'%'
+ txt('mute',d.muted?'Unmute':'Mute');txt('usage',d.usage[0]+' tokens  /  $'+d.usage[1].toFixed(4)+' est. this month')
+ let r=dateKey(new Date())+JSON.stringify(d.rev)
+ if(rev!==r){historyData=await api.history();rev=r;render()
+  let lastChat=historyData.chat.at(-1)
+  if(latest&&lastChat&&lastChat[2]!==latest&&lastChat[0]==='assistant'&&pageId!==5){
+   let t=$('toast');t.textContent=lastChat[1].slice(0,190);t.hidden=false;clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.hidden=true,8000)}
+  latest=lastChat?.[2]||'empty'
+ }
+ let a=JSON.stringify(d.alerts);if(a!==lastAlert){lastAlert=a;$('alerts').replaceChildren();if(!d.alerts.length)txt('alerts','No upcoming alerts')
+ for(let [id,t,s] of d.alerts){let x=line(s,when(t));x.append(btn('Cancel',()=>act('cancel',id)));$('alerts').append(x)}paintPlan()}
+ if(Date.now()-lastPlot>3000){plot(d.stats);lastPlot=Date.now()}
+ clockTick();dashboard(d)
+ }catch(e){txt('detail','Reconnecting…');txt('status','Retrying');window.tickError=String(e)}
+ setTimeout(tick,document.hidden?1600:phase==='Idle'?500:120)
+}
+$('panel').addEventListener('close',()=>{$('secret').value='';refreshConfig()})
+function openPreferences(){settings()}
+window.addEventListener('pywebviewready',async()=>{
+ api=pywebview.api;items=await api.plan('list');refreshConfig();tick();settings(true)
+})
+clockTick()
+
+let jobRows=[],jobRev='',chosenWorker=6,workerUpdate=false,jobPoll=0
+const workerNames=['Coding','Research','Memory','Browser','Task','System','Team']
+const jobSpec=[
+ ['Coding assignment','Write a Python function to remove duplicate CSV rows. Include tests.','Sends the assignment to your AI provider. Saves generated code and checks Python syntax locally. Never executes generated code.'],
+ ['News topic','Space exploration','Looks up Google News headlines and sends them to your AI provider for a cited digest.'],
+ ['Find memories (optional)','Leave blank to audit all memories','Searches saved facts locally and groups duplicates. Your memories are never edited by this worker.'],
+ ['Public HTTPS page','https://docs.python.org/3/','Reads visible text from public HTML without signing in or running scripts. Repeat to compare snapshots. Use a URL without a query string.'],
+ ['Goal (optional)','Leave blank to review deadlines','A goal uses your AI provider to create up to six open tasks in Tasks. Leave blank for a local deadline report. Only reports can repeat.'],
+ ['Utilization threshold (%)','90','Measures CPU, RAM and disk for five seconds and includes available GPU readings. Flags utilization at or above the threshold.'],
+ ['What would you like done?','Check my PC performance and write a Python script to track disk usage.','Describe a goal here or in conversation. JARVIS picks the agents and combines their findings. Your AI provider receives the goal and relevant reports.']
+]
+const stateOrder=['Running','Stopping','Queued','Scheduled','Failed','Interrupted','Completed','Cancelled']
+function agentState(j){
+ let list=jobRows.flatMap(a=>[a,...(a.steps||[])]).filter(a=>a.agent===workerNames[j])
+ let x=list.find(a=>stateOrder.indexOf(a.state)<4)||list[0]
+ return x?x.state:'Standby'
+}
+function showWorker(j){chosenWorker=j;go(8)}
+function updateTiles(){
+ for(let [j,b] of [...$('agents').children].entries()){
+  let label=b.querySelector('small')
+  if(label){label.textContent=agentState(j);b.dataset.state=label.textContent}
+ }
+ let activeJobs=jobRows.filter(a=>a.state==='Running').length
+ let q=$('ov').children[3]?.querySelector('small');if(q)q.textContent=activeJobs+' running'
+}
+async function pollJobs(){
+ if(workerUpdate)return
+ workerUpdate=true
+ try{
+  let rows=await api.jobs('list')
+  if(!Array.isArray(rows))return
+  let revision=JSON.stringify(rows)
+  if(revision!==jobRev){
+   let sync=rows.some(a=>['Team','Task'].includes(a.agent)&&a.runs&&a.runs!==jobRows.find(b=>a.id===b.id)?.runs)
+   jobRows=rows;jobRev=revision;updateTiles()
+   if(pageId===8)paintJobs()
+   if(sync){items=await api.plan('list');paintPlan();lastDash=''}
+  }
+ }finally{workerUpdate=false}
+}
+function jobConsole(){
+ let root=$('extra')
+ root.innerHTML='<div id="workerBar"></div><div id="jobSplit"><div id="assignment"><h2 id="workerName"></h2><label id="jobLabel" for="jobText"></label><textarea maxlength="4000" id="jobText"></textarea><div id="jobOptions"><label>Start time<input type="datetime-local" id="jobStart" title="Leave blank to start now"></label><label>Repeat<select id="jobPeriod"><option value="0">Once</option><option value="3600">Hourly</option><option value="86400">Every 24 hours</option><option value="604800">Weekly</option></select></label></div><p id="jobHelp"></p><div class="row"><button id="submitJob" class="primary">Run now</button><span role="status" id="jobNotice"></span></div></div><div id="ledger"><div class="row"><h2>Job history</h2><div class="push"></div><select id="jobFilter"><option>All agents</option><option>Selected agent</option><option>In progress</option></select></div><div id="jobList" class="scroll"></div></div></div><p id="jobFoot">Jobs continue in the system tray. Scheduled work resumes when JARVIS starts. Repeating AI jobs use your saved budget.</p>'
+ workerNames.forEach((n,j)=>{
+  let b=btn('',()=>chooseWorker(j));b.innerHTML=icon(j===6?'nodes':agents[j][0])+'<span>'+(j===6?'Auto':n)+'<small></small></span>';$('workerBar').append(b)
+ })
+ $('jobStart').onchange=$('jobPeriod').onchange=$('jobText').oninput=jobLabel
+ $('jobFilter').onchange=paintJobs
+ $('submitJob').onclick=submitAssignment
+ chooseWorker(chosenWorker);pollJobs()
+}
+function chooseWorker(j){
+ chosenWorker=j
+ $("jobOptions").style.display=j===6?"none":"";let [label,placeholder,help]=jobSpec[j]
+ txt('jobLabel',label);txt('workerName',j===6?'Automatic team':workerNames[j]+' Agent');txt('jobHelp',help);txt('jobNotice','')
+ $('jobText').value='';$('jobText').placeholder=placeholder;$('jobStart').value='';$('jobPeriod').value='0';jobLabel();paintJobs()
+}
+function jobLabel(){
+ let noRepeat=chosenWorker===6||chosenWorker===4&&!!$('jobText').value.trim()
+ if(noRepeat)$('jobPeriod').value='0'
+ $('jobPeriod').disabled=noRepeat
+ txt('submitJob',$('jobStart').value?'Schedule':+$('jobPeriod').value?'Start repeating':'Run now')
+}
+async function submitAssignment(){
+ let kind=workerNames[chosenWorker],prompt=$('jobText').value.trim(),period=+$('jobPeriod').value
+ let due=$('jobStart').value?new Date($('jobStart').value).getTime()/1000:0
+ if(due&&due<Date.now()/1000-60){txt('jobNotice','Choose a future time.');return}
+ $('submitJob').disabled=true
+ try{
+  let res=await api.jobs('submit',{kind,prompt,period,due})
+  if(!res.error){await pollJobs();if($('jobText')){$('jobText').value='';$('jobStart').value='';$('jobPeriod').value='0';jobLabel()}}
+  if($('jobNotice'))txt('jobNotice',res.error||'Job #'+res.id+' submitted')
+ }catch{if($('jobNotice'))txt('jobNotice','Unable to confirm. Check history.')}
+ finally{if($('submitJob'))$('submitJob').disabled=false}
+}
+function paintJobs(){
+ if(!$('jobList'))return
+ Array.from($('workerBar').children).forEach((b,j)=>{
+  b.classList.toggle('chosen',j===chosenWorker)
+  b.querySelector('small').textContent=agentState(j)
+ })
+ let l=$('jobList'),f=$('jobFilter').selectedIndex,scroll=l.scrollTop
+ l.replaceChildren()
+ for(let a of jobRows){
+  if((f===1&&a.agent!==workerNames[chosenWorker])||(f===2&&stateOrder.indexOf(a.state)>=4))continue
+  let r=el('div','');r.className='jobRow';r.dataset.state=a.state
+  let heading=el('div','');heading.className='row'
+  heading.append(el('b','#'+a.id+'  '+a.agent),el('small',a.state))
+  let name=a.prompt||({Task:'Review deadlines',Memory:'Audit saved memories',System:'Check resource usage'}[a.agent]||'')
+  let timing=a.state==='Scheduled'?'Next · '+when(a.due)+(a.period?' · repeats':''):a.detail
+  r.append(heading,el('div',name),el('small',timing))
+  if(a.steps?.length)r.append(el('div',a.steps.map(x=>x.agent+' · '+x.state).join('   /   ')))
+  let bar=el('div','');bar.className='row'
+  bar.append(btn(a.runs?'Results':'Details',()=>detailJob(a)))
+  if(['Scheduled','Queued','Running'].includes(a.state))bar.append(btn('Cancel',()=>jobAction('cancel',a.id)))
+  else if(a.state!=='Stopping'){bar.append(btn('Run again',()=>jobAction('retry',a.id)),btn('Delete',()=>{confirmLocal(a)}))}
+  r.append(bar);l.append(r)
+ }
+ if(!l.childElementCount)l.append(el('p','No jobs in this view. Choose an agent and submit an assignment.'))
+ l.scrollTop=scroll
+}
+function confirmLocal(a){
+ let modal=$('jobDelete')
+ txt('deleteMessage','Remove job #'+a.id+' and its saved results? Tasks already created will stay in Tasks.')
+ $('deleteJob').onclick=()=>{modal.close();jobAction('delete',a.id)}
+ modal.showModal()
+}
+async function jobAction(op,id){
+ let r=await api.jobs(op,{id});if($('jobNotice'))txt('jobNotice',r.error||(r.id?'Queued #'+r.id:'Updated #'+id))
+ await pollJobs()
+}
+async function detailJob(a){
+ let r=await api.jobs('read',{id:a.id})
+ if(r.error){txt('jobNotice',r.error);return}
+ txt('jobHeading',a.agent+' · #'+a.id)
+ txt('jobPrompt',r.prompt||'Default report')
+ let menu=$('runHistory');menu.replaceChildren()
+ r.history.forEach(([t,s],j)=>menu.append(new Option(when(t)+' · '+s,j)))
+ menu.hidden=!r.history.length
+ $('saveResult').hidden=!r.history.length
+ $('saveResult').onclick=async()=>{
+  let out=await api.jobs('export',{id:a.id,stamp:r.history[menu.selectedIndex][0]})
+  txt('exportState',out.error|| (out.message.startsWith('Created')?'Saved':'Declined'))
+ }
+ menu.onchange=()=>{txt('exportState','');txt('jobResult',r.history[menu.selectedIndex]?.[2]||a.detail);$('jobResult').scrollTop=0}
+ menu.onchange()
+ $('jobModal').showModal()
+}
+setInterval(()=>{if(api&&document.visibilityState!=='hidden')pollJobs()},1200)
+window.addEventListener('pywebviewready',()=>{api=pywebview.api;pollJobs()})
+
+</script></body></html>

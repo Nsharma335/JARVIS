@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env*
+*.db*
+*.sqlite*
+*.onnx
+*.wav
+*.dll
+*.exe
+*.spec
+work/
+dist/
+build/
