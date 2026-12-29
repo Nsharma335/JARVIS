@@ -2,6 +2,17 @@
 
 A desktop assistant for managing reminders, tasks and local workflows by voice or keyboard. The command center combines a daily briefing, calendar, focus timer and system readings. Try typing "list my games" or use the Tasks panel to add a reminder.
 
+## Try a small example
+
+Try the command parser without a microphone, a Windows build or an API key. Use Python 3.12 from the repository root.
+
+~~~sh
+python -c "from command_numbers import numeric_command; print(numeric_command('timer for twenty five minutes'))"
+python -m unittest -v test_command_numbers
+~~~
+
+The timer command should print `timer for 25 minutes`. See the [contributor guide](CONTRIBUTING.md) for two starter tasks.
+
 ## Build on Windows x64
 
 Use Python 3.12 x64, .NET Framework 4.x with its C# compiler, and Microsoft Edge WebView2. From the repository root in PowerShell run
