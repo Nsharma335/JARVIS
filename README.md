@@ -11,7 +11,13 @@ python -c "from command_numbers import numeric_command; print(numeric_command('t
 python -m unittest -v test_command_numbers
 ~~~
 
-The timer command should print `timer for 25 minutes`. See the [contributor guide](CONTRIBUTING.md) for two starter tasks.
+The timer command should print `timer for 25 minutes`.
+
+## Help improve JARVIS
+
+[Browse open beginner issues](https://github.com/Starzi2/JARVIS/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [see all help wanted](https://github.com/Starzi2/JARVIS/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+
+You can work on the Python parser from any OS using the example above. The project also needs help with keyboard navigation, Windows setup and documentation. Pick an open issue, check the comments for work in progress, and share your approach before starting. The [contributor guide](CONTRIBUTING.md) explains how to test and submit a change.
 
 ## Build on Windows x64
 
